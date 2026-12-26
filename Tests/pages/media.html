@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Vídeos</title>
+<body>
+<article id="dos"><div><video id="a"></video></div><div><video id="b"></video></div></article>
+<article id="directo"><div><video id="c" poster="https://pbs.twimg.com/amplify_video_thumb/333/img/p.jpg"></video></div></article>
+<article id="cita"><div><video id="d" poster="https://pbs.twimg.com/amplify_video_thumb/444/img/p.jpg"></video></div></article>
+<article id="ig"><div><video id="e"></video></div></article>
+<script>
+  // Imita los datos que React deja en cada elemento, con la forma que usan X e Instagram.
+  const info = (id) => ({ variants: [
+    { content_type: "application/x-mpegURL", url: `https://video.twimg.com/amplify_video/${id}/a.m3u8` },
+    { content_type: "video/mp4", bitrate: 1, url: `https://video.twimg.com/amplify_video/${id}/low.mp4` },
+    { content_type: "video/mp4", bitrate: 9, url: `https://video.twimg.com/amplify_video/${id}/high.mp4` },
+  ] });
+  const player = (id) => ({ controlBarTopContent: { props: { media: { video_info: info(id) } } } });
+  // props: del vídeo hacia fuera. El último nivel es el que contiene la publicación.
+  window.setFiber = (video, ...props) => {
+    const root = { memoizedProps: { feed: [player(900)] }, return: null, stateNode: document.body };
+    const article = { memoizedProps: {}, return: root, stateNode: video.closest("article") };
+    const chain = props.reduceRight((parent, memoizedProps) => ({ memoizedProps, return: parent, stateNode: null }), article);
+    video.__reactFiber$x = { memoizedProps: {}, return: chain, stateNode: video };
+  };
+  setFiber(a, player(111), { all: [player(111), player(222)] });
+  setFiber(b, player(222), { all: [player(111), player(222)] });
+  setFiber(c, { live: true });
+  setFiber(d, { quoted: player(555) });
+  setFiber(e, {}, { implementations: [{ data: {} }, { data: { hdSrc: "https://a.fbcdn.net/hd.mp4", sdSrc: null } }] });
+</script>

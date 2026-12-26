@@ -27,6 +27,12 @@
       "js": ["player.js", "original.js", "captions-menu.js", "boost.js"],
       "run_at": "document_start",
       "world": "MAIN"
+    },
+    {
+      "matches": ["https://x.com/*", "https://www.instagram.com/*"],
+      "js": ["media.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ]
 }

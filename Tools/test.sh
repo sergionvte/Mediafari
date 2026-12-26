@@ -24,6 +24,8 @@ if [[ ${1:-} != --rapido ]]; then
   page youtube-en "$video" youtube.js '{"relatedLimit":"5"}' en-US
 fi
 blank=Tests/pages/blank.html
+page video-x "Tests/pages/media.html@https://x.com/home" media.js -
+page video-instagram "Tests/pages/media.html@https://www.instagram.com/" media.js -
 page popup-es "popup@$blank@https://www.youtube.com/" popup.js - es-MX
 page popup-en "popup@$blank@https://www.youtube.com/" popup.js - en-US
 wait
