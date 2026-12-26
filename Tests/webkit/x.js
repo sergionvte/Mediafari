@@ -2,7 +2,7 @@ const seen = (id) => document.getElementById(id).getBoundingClientRect().height 
 const expect = (hidden, when) => {
   for (const { id } of document.querySelectorAll("header [id], main [id]")) check(seen(id) !== hidden.includes(id), `${when}: ${id} ${seen(id) ? "se ve" : "no se ve"}`);
 };
-const groups = { trends: ["tendencias"], follow: ["seguir"], ads: ["anuncio"], premium: ["premium-menu", "oferta"] };
+const groups = { trends: ["tendencias"], follow: ["seguir"], ads: ["anuncio"], premium: ["premium-menu", "oferta", "oferta2"] };
 await until(() => !seen("anuncio"), 3);
 expect(Object.values(groups).flat(), "todo encendido");
 const off = Object.fromEntries(Object.keys(groups).map((key) => [key, false]));
