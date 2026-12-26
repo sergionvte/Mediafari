@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Descargas</title>
+<style>.player { position: relative; width: 480px; height: 270px; background: #333; margin: 20px } video { width: 100%; height: 100% } .cover { position: absolute; inset: 0 }</style>
+<body>
+<article data-testid="tweet" id="bueno"><a href="/SpaceX/status/2135780924340228108"><time>1 h</time></a>
+  <div class="player"><div><video id="v1" style="width:480px;height:270px"></video></div><div class="cover"></div></div></article>
+<article data-testid="tweet" id="roto"><a href="/ana/status/42"><time>1 h</time></a>
+  <div class="player"><div><video id="v2" style="width:480px;height:270px"></video></div><div class="cover"></div></div></article>
+<article data-testid="tweet" id="directo"><a href="/ana/status/43"><time>1 h</time></a>
+  <div class="player"><div><video id="v3" style="width:480px;height:270px"></video></div><div class="cover"></div></div></article>
+<script>
+  window.clicks = 0;
+  // Como X: un clic en cualquier parte abre la publicación.
+  for (const type of ["click", "pointerdown", "keydown"]) document.body.addEventListener(type, () => clicks++);
+  const give = (video, url) => {
+    video.__reactFiber$x = { memoizedProps: url ? { info: { variants: [{ content_type: "video/mp4", bitrate: 1, url }] } } : {}, return: null, stateNode: video };
+  };
+  give(v1, "https://video.twimg.com/amplify_video/2135778482311340032/vid/avc1/480x270/h3tS4NyhHfGZk8yZ.mp4?tag=29");
+  give(v2, "https://video.twimg.com/no-existe.mp4");
+  give(v3);
+</script>

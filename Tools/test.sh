@@ -22,8 +22,11 @@ video=https://www.youtube.com/watch?v=aqz-KE-bpKQ
 if [[ ${1:-} != --rapido ]]; then
   page youtube-es "$video" youtube.js '{"relatedLimit":"5"}' es-MX
   page youtube-en "$video" youtube.js '{"relatedLimit":"5"}' en-US
+  export DESCARGAS=$work/descargas; mkdir "$DESCARGAS"
+  page descarga "Tests/pages/download.html@https://x.com/home" download-real.js -
 fi
 blank=Tests/pages/blank.html
+page botones "Tests/pages/download.html@https://x.com/home" download.js - es-MX
 page video-x "Tests/pages/media.html@https://x.com/home" media.js -
 page video-instagram "Tests/pages/media.html@https://www.instagram.com/" media.js -
 page popup-es "popup@$blank@https://www.youtube.com/" popup.js - es-MX
@@ -37,5 +40,10 @@ for result in "$work"/*.exit; do
   echo "$name: $(cat "$work/$name.txt")"
   [[ $(<"$result") == 0 ]] || failed=1
 done
+if [[ -n ${DESCARGAS:-} ]]; then
+  # El archivo guardado debe ser idéntico al del servidor.
+  original=$(grep -oE 'https://video.twimg.com/amplify[^"]*' Tests/pages/download.html | head -1)
+  if curl -sf "$original" | cmp - "$DESCARGAS/SpaceX - 2135780924340228108.mp4"; then echo "archivo: OK"; else echo "archivo: FALLO"; failed=1; fi
+fi
 ((failed)) && { echo "Hay pruebas que fallan"; exit 1; }
 echo "Todas las pruebas pasan"

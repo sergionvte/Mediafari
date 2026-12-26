@@ -35,7 +35,7 @@ final class PageWindow: NSWindow {
 
 struct Failure: Error, CustomStringConvertible { let description: String }
 
-@MainActor final class Runner: NSObject, NSApplicationDelegate, WKWebExtensionControllerDelegate {
+@MainActor final class Runner: NSObject, NSApplicationDelegate, WKWebExtensionControllerDelegate, WKNavigationDelegate, WKDownloadDelegate {
   let arguments = CommandLine.arguments
   var window: Window!
   var controller: WKWebExtensionController!
@@ -76,6 +76,15 @@ struct Failure: Error, CustomStringConvertible { let description: String }
     window.ignoresMouseEvents = true
     window.level = .floating
     window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
+  }
+
+  // Las descargas van a la carpeta DESCARGAS.
+  func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
+    decisionHandler(action.shouldPerformDownload ? .download : .allow)
+  }
+  func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) { download.delegate = self }
+  func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String, completionHandler: @escaping @MainActor (URL?) -> Void) {
+    completionHandler(ProcessInfo.processInfo.environment["DESCARGAS"].map { URL(fileURLWithPath: $0).appendingPathComponent(suggestedFilename) })
   }
 
   func show(_ web: WKWebView) {
@@ -127,6 +136,7 @@ struct Failure: Error, CustomStringConvertible { let description: String }
       typealias Mute = @convention(c) (AnyObject, Selector, UInt) -> Void
       unsafeBitCast(web.method(for: mute), to: Mute.self)(web, mute, 1)
     }
+    web.navigationDelegate = self
     window = Window(Tab(web))
     try controller.load(context)
     controller.didOpenWindow(window)

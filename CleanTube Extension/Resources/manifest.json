@@ -29,6 +29,18 @@
       "world": "MAIN"
     },
     {
+      "matches": ["https://x.com/*"],
+      "js": ["i18n.js", "settings.js", "sites/x.js", "picker.js", "shared.js", "download.js", "video-buttons.js"],
+      "css": ["video-buttons.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["i18n.js", "settings.js", "sites/instagram.js", "picker.js", "shared.js", "download.js", "video-buttons.js"],
+      "css": ["video-buttons.css"],
+      "run_at": "document_start"
+    },
+    {
       "matches": ["https://x.com/*", "https://www.instagram.com/*"],
       "js": ["media.js"],
       "run_at": "document_start",
