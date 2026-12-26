@@ -7,17 +7,18 @@
 </head>
 <body>
   <main id="home">
-    <button id="pip" type="button" disabled>
+    <p id="elsewhere" hidden data-en="It works on YouTube, X and Instagram. If you’re already on one of them, reload the page.">Funciona en YouTube, X e Instagram. Si ya estás en uno de ellos, recarga la página.</p>
+    <button id="pip" type="button" disabled hidden>
       <svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M8 13H3.5A2.5 2.5 0 0 1 1 10.5v-7A2.5 2.5 0 0 1 3.5 1h11A2.5 2.5 0 0 1 17 3.5V5"/><rect class="solid" x="10.5" y="8" width="8.5" height="7" rx="1.5"/></svg>
       <span data-en="Open in PiP">Abrir en PiP</span>
     </button>
     <p id="pip-note" role="status" hidden></p>
-    <div id="groups">
+    <div id="groups" hidden>
     <details data-section="hide">
       <summary><h1 data-en="Hide">Ocultar</h1><span class="count" id="hide-count"></span></summary>
       <p class="hint" data-en="Click to cross out what you don’t want to see.">Pulsa para tachar lo que no quieras ver.</p>
 
-    <section aria-labelledby="everywhere">
+    <section data-site="youtube" aria-labelledby="everywhere">
       <h3 id="everywhere" data-en="Across YouTube">En todo YouTube</h3>
       <div class="chips">
         <label class="chip"><input type="checkbox" data-key="shorts"><span>Shorts</span></label>
@@ -29,7 +30,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="browsing">
+    <section data-site="youtube" aria-labelledby="browsing">
       <h3 id="browsing" data-en="On the home page and in search">En la portada y la búsqueda</h3>
       <div class="chips">
         <label class="chip"><input type="checkbox" data-key="homeChips"><span data-en="Categories">Categorías</span></label>
@@ -39,7 +40,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="watching">
+    <section data-site="youtube" aria-labelledby="watching">
       <h3 id="watching" data-en="While watching a video">Al ver un vídeo</h3>
       <div class="chips">
         <label class="chip"><input type="checkbox" data-key="chat"><span data-en="Live chat">Chat en directo</span></label>
@@ -48,6 +49,17 @@
         <label class="chip"><input type="checkbox" data-key="endscreen"><span data-en="End screen videos">Vídeos al final</span></label>
       </div>
     </section>
+    <div class="chips" data-site="x">
+      <label class="chip"><input type="checkbox" data-key="trends"><span data-en="Trends">Tendencias</span></label>
+      <label class="chip"><input type="checkbox" data-key="follow"><span data-en="Who to follow">A quién seguir</span></label>
+      <label class="chip"><input type="checkbox" data-key="ads"><span data-en="Ads">Anuncios</span></label>
+      <label class="chip"><input type="checkbox" data-key="premium"><span data-en="Premium offers">Avisos de Premium</span></label>
+    </div>
+    <div class="chips" data-site="instagram">
+      <label class="chip"><input type="checkbox" data-key="reels"><span>Reels</span></label>
+      <label class="chip"><input type="checkbox" data-key="suggested"><span data-en="Suggestions">Sugerencias</span></label>
+      <label class="chip"><input type="checkbox" data-key="ads"><span data-en="Ads">Anuncios</span></label>
+    </div>
     </details>
 
     <details data-section="custom">
@@ -55,10 +67,10 @@
       <div class="chips" id="custom-chips">
         <button id="pick" type="button" data-en="Choose on the page">Elegir en la página</button>
       </div>
-      <p id="pick-error" role="alert" hidden data-en="Open YouTube in this tab and reload it to choose an element.">Abre YouTube en esta pestaña y recárgala para elegir un elemento.</p>
+      <p id="pick-error" role="alert" hidden data-en="Reload the page to choose an element.">Recarga la página para elegir un elemento.</p>
     </details>
 
-    <details data-section="playback">
+    <details data-section="playback" data-site="youtube">
       <summary><h1 data-en="Playback">Reproducción</h1></summary>
       <label class="row"><span data-en="Skip ads">Omitir anuncios</span><input type="checkbox" switch data-key="skipAds"></label>
       <label class="row"><span data-en="Skip in-video sponsors">Saltar patrocinios del vídeo</span><input type="checkbox" switch data-key="sponsors"></label>
@@ -99,6 +111,8 @@
       <label class="row"><span data-en="Remember speed per channel">Recordar velocidad de cada canal</span><input type="checkbox" switch data-key="channelSpeed"></label>
       <label class="row"><span data-en="Open Shorts as regular videos">Abrir Shorts como vídeo normal</span><input type="checkbox" switch data-key="shortsAsVideo"></label>
     </details>
+
+    <label class="row card" data-site="x instagram"><span data-en="Download button on videos">Botón Descargar en los vídeos</span><input type="checkbox" switch data-key="download"></label>
 
     <button id="open-fonts" type="button">
       <span class="title" data-en="Font">Fuente</span><span id="font-name"></span>

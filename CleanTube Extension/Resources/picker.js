@@ -25,6 +25,8 @@ function token(el, insideCard) {
   const playerClass = [...el.classList].find((name) => name.startsWith("ytp-"));
   if (/^[a-z][\w-]*$/i.test(el.id)) base += `#${el.id}`;
   else if (playerClass) base += `.${playerClass}`;
+  // X pone nombre a sus piezas; los que llevan cifras son de un usuario concreto.
+  else if (el.dataset.testid && !/\d/.test(el.dataset.testid)) base += `[data-testid=${quoted(el.dataset.testid)}]`;
 
   const twins = [...el.parentElement.children].filter((other) => other.matches(base));
   if (twins.length < 2) return base;
@@ -49,12 +51,12 @@ function selectorFor(el) {
   const scope = SITE.rootSelector(root);
 
   // La ruta más corta que solo señala a este elemento dentro de su zona. Debe empezar en algo con
-  // nombre propio (id, clase del reproductor o etiqueta de YouTube): «div > div» abarcaría de más.
+  // nombre propio (SITE.named o una etiqueta de YouTube): «div > div» abarcaría de más.
   let path = "";
   for (let node = el; node !== root; node = node.parentElement) {
     const part = token(node, Boolean(card));
     path = part + (path && ` > ${path}`);
-    if (!node.localName.includes("-") && !/^\w+[#.]/.test(part)) continue;
+    if (!node.localName.includes("-") && !SITE.named.test(part)) continue;
     const found = root.querySelectorAll(path);
     if (found.length === 1 && found[0] === el) return `${scope} ${path}`;
   }
@@ -63,7 +65,7 @@ function selectorFor(el) {
 
 function labelFor(el) {
   const card = outerCard(el);
-  const titled = card === el ? el.querySelector("#video-title, h3") : el;
+  const titled = card === el ? el.querySelector(SITE.cardTitle) : el;
   const text =
     titled?.getAttribute("aria-label") ||
     titled?.getAttribute("title") ||
@@ -72,10 +74,11 @@ function labelFor(el) {
     el.id ||
     el.localName;
   const short = text.replace(/\s+/g, " ").trim().slice(0, 50) || el.localName;
-  return card && card !== el ? `${short} (${say("en todos los vídeos", "on every video")})` : short;
+  return card && card !== el ? `${short} (${SITE.everyCard})` : short;
 }
 
-// Del elemento señalado hacia fuera. De varios contenedores del mismo tamaño se queda el exterior.
+// Del elemento señalado hacia fuera. De varios contenedores del mismo tamaño se queda el exterior,
+// salvo que uno sea la tarjeta: esa se recuerda por su contenido.
 function levelsFrom(el) {
   const levels = [];
   let last = "";
@@ -84,8 +87,11 @@ function levelsFrom(el) {
     const { x, y, width, height } = node.getBoundingClientRect();
     const size = [x, y, width, height].map(Math.round).join();
     if (width && height) {
-      if (size === last) levels.pop();
-      levels.push(node);
+      const same = size === last;
+      if (!same || outerCard(levels.at(-1)) !== levels.at(-1)) {
+        if (same) levels.pop();
+        levels.push(node);
+      }
     }
     last = size;
   }

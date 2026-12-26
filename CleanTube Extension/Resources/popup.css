@@ -104,6 +104,12 @@ section { margin-top: 12px; }
 .row :is(input, select) { flex: none; margin: 0; }
 #font-name { overflow: hidden; max-width: 190px; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 
+/* Una fila suelta, fuera de los apartados */
+.card { height: 42px; margin-bottom: 8px; padding: 0 12px; border-radius: 10px; background: var(--card); }
+.card span { font-size: 15px; font-weight: 600; }
+.hint + .chips { margin-top: 10px; }
+#elsewhere { padding: 6px 4px; line-height: 1.4; }
+
 /* Selector de fuentes */
 #fonts { display: flex; flex-direction: column; min-height: 420px; padding-bottom: 0; }
 #fonts header { display: flex; align-items: center; gap: 4px; margin-left: -8px; }

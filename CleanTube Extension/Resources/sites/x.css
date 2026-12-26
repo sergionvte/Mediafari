@@ -1,0 +1,28 @@
+/* X. Cada opción activa es una palabra de <html data-ytl="…">.
+   En la columna lateral cada bloque es un <div> sin nombre: se reconoce por lo que contiene, y se descartan
+   los que abarcan también la búsqueda, el pie u otro bloque. */
+
+/* Tendencias (en Explorar se mantienen) */
+html[data-ytl~="trends"] [data-testid="sidebarColumn"]
+  div:has([data-testid="trend"]):not(:has([data-testid="SearchBox_Search_Input"], nav, aside)) {
+  display: none !important;
+}
+
+/* A quién seguir. «Personas relevantes», en una publicación, no lleva ese enlace */
+html[data-ytl~="follow"] [data-testid="sidebarColumn"]
+  div:has(aside a[href^="/i/connect_people"]):not(:has([data-testid="SearchBox_Search_Input"], nav, [data-testid="trend"], a[href^="/i/premium"])) {
+  display: none !important;
+}
+
+/* Premium: menú y ofertas */
+html[data-ytl~="premium"] header nav a[href^="/i/premium"],
+html[data-ytl~="premium"] [data-testid="sidebarColumn"]
+  div:has(a[href^="/i/premium"]):not(:has([data-testid="SearchBox_Search_Input"], nav, [data-testid="trend"], a[href^="/i/connect_people"])) {
+  display: none !important;
+}
+
+/* Anuncios: publicaciones con seguimiento publicitario que no enlazan a la publicación con su fecha.
+   Se esconde la celda entera: si solo se vacía, X le sigue reservando el hueco. */
+html[data-ytl~="ads"] [data-testid="cellInnerDiv"]:has(article):has([data-testid="placementTracking"]):not(:has(a[href*="/status/"] time)) {
+  display: none !important;
+}

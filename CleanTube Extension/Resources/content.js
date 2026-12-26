@@ -13,6 +13,9 @@ const SITE = {
   // Nunca se ofrecen, ni lo que contenga el núcleo: dejarían la página inservible.
   protected: "ytd-page-manager, #movie_player, ytd-masthead, ytd-app",
   core: "#movie_player, ytd-page-manager",
+  named: /^\w+[#.]/,
+  cardTitle: "#video-title, h3",
+  everyCard: say("en todos los vídeos", "on every video"),
   // Una tarjeta entera se recuerda por su vídeo, no por su posición.
   cardSelector(card) {
     const id = card.querySelector('a[href*="/watch?v="]')?.getAttribute("href").match(/[?&]v=([\w-]{11})/)?.[1];

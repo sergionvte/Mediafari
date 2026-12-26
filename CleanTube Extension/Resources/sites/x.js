@@ -2,6 +2,20 @@
 const SITE = {
   id: "x",
 
+  // Selector visual
+  cards: 'article[data-testid="tweet"]',
+  roots: '[data-testid="primaryColumn"], [data-testid="sidebarColumn"], header[role="banner"]',
+  protected: 'main, header[role="banner"], [data-testid="primaryColumn"], [data-testid="sidebarColumn"]',
+  core: '[data-testid="primaryColumn"]',
+  named: /\[data-testid|:has\(/,
+  cardTitle: '[data-testid="tweetText"]',
+  everyCard: say("en todas las publicaciones", "on every post"),
+  cardSelector(card) {
+    const id = card.querySelector('a[href*="/status/"]:has(time)')?.getAttribute("href").match(/\/status\/(\d+)/)?.[1];
+    return id ? `[data-testid="cellInnerDiv"]:has(article a[href*="/status/${id}"])` : null;
+  },
+  rootSelector: (root) => (root.dataset.testid ? `[data-testid="${root.dataset.testid}"]` : 'header[role="banner"]'),
+
   // Autor e identificador de la publicación, para el nombre del archivo.
   post(video, url) {
     const link = video.closest("article")?.querySelector('a[href*="/status/"]:has(time)');

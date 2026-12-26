@@ -22,15 +22,24 @@ video=https://www.youtube.com/watch?v=aqz-KE-bpKQ
 if [[ ${1:-} != --rapido ]]; then
   page youtube-es "$video" youtube.js '{"relatedLimit":"5"}' es-MX
   page youtube-en "$video" youtube.js '{"relatedLimit":"5"}' en-US
-  export DESCARGAS=$work/descargas; mkdir "$DESCARGAS"
-  page descarga "Tests/pages/download.html@https://x.com/home" download-real.js -
 fi
 blank=Tests/pages/blank.html
 page botones "Tests/pages/download.html@https://x.com/home" download.js - es-MX
 page video-x "Tests/pages/media.html@https://x.com/home" media.js -
 page video-instagram "Tests/pages/media.html@https://www.instagram.com/" media.js -
+page x Tests/pages/x.html@https://x.com/home x.js -
 page popup-es "popup@$blank@https://www.youtube.com/" popup.js - es-MX
 page popup-en "popup@$blank@https://www.youtube.com/" popup.js - en-US
+wait; slot=0
+if [[ ${1:-} != --rapido ]]; then
+  export DESCARGAS=$work/descargas; mkdir "$DESCARGAS"
+  page descarga "Tests/pages/download.html@https://x.com/home" download-real.js -
+fi
+page popup-x-es "popup@$blank@https://x.com/home" popup.js - es-MX
+page popup-x-en "popup@$blank@https://x.com/home" popup.js - en-US
+page popup-instagram "popup@$blank@https://www.instagram.com/" popup.js - es-MX
+page popup-otro-es "popup@$blank@https://example.com/" popup.js - es-MX
+page popup-otro-en "popup@$blank@https://example.com/" popup.js - en-US
 wait
 
 failed=0

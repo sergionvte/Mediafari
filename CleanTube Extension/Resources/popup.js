@@ -15,6 +15,16 @@ if (!inSpanish) {
   }
 }
 
+async function askPage(type) {
+  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  return browser.tabs.sendMessage(tab.id, { type });
+}
+
+// La página abierta dice de qué sitio es; si no contesta, la extensión no funciona en ella.
+let site = null;
+const SITE_NAMES = { youtube: "YouTube", x: "X", instagram: "Instagram" };
+const save = (change) => writeSettings(store, site, change);
+
 // Interruptores, etiquetas e idioma
 const captions = $("#captions");
 const syncCaptionLang = () => {
@@ -22,21 +32,31 @@ const syncCaptionLang = () => {
 };
 captions.addEventListener("change", syncCaptionLang);
 
-store.get(YOUTUBE_DEFAULTS).then((settings) => {
+askPage("site").catch(() => null).then(async (page) => {
+  site = page?.id in SITE_NAMES ? page.id : null;
+  document.documentElement.dataset.site = site ?? "none";
+  $("#elsewhere").hidden = Boolean(site);
+  if (!site) return;
+  for (const part of document.querySelectorAll("[data-site]:not(html)")) {
+    if (!part.dataset.site.split(" ").includes(site)) part.remove();
+  }
+  const settings = await readSettings(store, site);
   for (const control of document.querySelectorAll("[data-key]")) {
     const { key } = control.dataset;
     const property = control.type === "checkbox" ? "checked" : "value";
     control[property] = settings[key];
     control.addEventListener("change", () => {
-      store.set({ [key]: control[property] });
+      save({ [key]: control[property] });
       showCounts();
     });
   }
-  syncCaptionLang();
+  if (site === "youtube") syncCaptionLang();
   $("#pick").before(...settings.hidden.map(customChip));
   showCounts();
   selectedFont = settings.font;
   showFontName();
+  $("#pip").hidden = $("#groups").hidden = false;
+  showPip(await askPip("pip-state"));
 });
 
 // Apartados plegables: se recuerda cuáles están abiertos.
@@ -61,10 +81,7 @@ function showCounts() {
 }
 
 // Elementos elegidos en la página: se muestran u ocultan sin perderlos, y × los quita de la lista.
-async function updateHidden(change) {
-  const { hidden } = await store.get({ hidden: [] });
-  await store.set({ hidden: change(hidden) });
-}
+const updateHidden = (change) => save(({ hidden }) => ({ hidden: change(hidden) }));
 
 function customChip({ selector, label, off }) {
   const chip = document.createElement("div");
@@ -102,11 +119,6 @@ function customChip({ selector, label, off }) {
   return chip;
 }
 
-async function askPage(type) {
-  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
-  return browser.tabs.sendMessage(tab.id, { type });
-}
-
 $("#pick").addEventListener("click", async () => {
   try {
     await askPage("pick");
@@ -129,7 +141,6 @@ function showPip({ video, active }) {
 }
 const askPip = (type) => askPage(type).catch(() => null).then((state) => state ?? { video: false, active: false });
 
-askPip("pip-state").then(showPip);
 $("#pip").addEventListener("click", async () => {
   const state = await askPip("pip");
   if (state.video && state.active !== pipActive) return window.close();
@@ -148,8 +159,9 @@ let selectedFont = "";
 let matches = [];
 let shown = 0;
 
+const ownFont = () => say(`La de ${SITE_NAMES[site]}`, `${SITE_NAMES[site]}’s own`);
 function showFontName() {
-  $("#font-name").textContent = selectedFont || say("La de YouTube", "YouTube’s own");
+  $("#font-name").textContent = selectedFont || ownFont();
 }
 
 // Descarga solo las letras de los nombres, para verlos con su propia fuente.
@@ -167,13 +179,13 @@ function fontRow(family) {
     '<input type="radio" name="font"><span></span><svg viewBox="0 0 14 12" width="14" height="12" aria-hidden="true"><path d="m1.5 6.5 3.5 4 7.5-9"/></svg>';
   const input = row.querySelector("input");
   const name = row.querySelector("span");
-  name.textContent = family || say("La de YouTube", "YouTube’s own");
+  name.textContent = family || ownFont();
   if (family) name.style.fontFamily = `"${CSS.escape(family)}", system-ui`;
   input.checked = family === selectedFont;
   input.addEventListener("change", () => {
     selectedFont = family;
     showFontName();
-    store.set({ font: family });
+    save({ font: family });
   });
   return row;
 }
@@ -195,7 +207,7 @@ function rank(family, query) {
 
 function searchFonts() {
   const query = $("#search").value.trim().toLowerCase();
-  // Sin búsqueda, primero la de YouTube y la elegida.
+  // Sin búsqueda, primero la del sitio y la elegida.
   matches = query
     ? GOOGLE_FONTS.filter((family) => family.toLowerCase().includes(query)).sort(
         (a, b) => rank(a, query) - rank(b, query)

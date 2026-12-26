@@ -31,7 +31,7 @@
     {
       "matches": ["https://x.com/*"],
       "js": ["i18n.js", "settings.js", "sites/x.js", "picker.js", "shared.js", "download.js", "video-buttons.js"],
-      "css": ["video-buttons.css"],
+      "css": ["sites/x.css", "video-buttons.css"],
       "run_at": "document_start"
     },
     {
