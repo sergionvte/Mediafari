@@ -15,24 +15,46 @@ function fileName(author, id) {
   return `${[clean(author) || "video", clean(id)].filter(Boolean).join(" - ")}.mp4`;
 }
 
-// onProgress recibe de 0 a 1, o null si el servidor no dice el tamaño. Falla si el archivo no llega entero.
+const RETRIES = 3;
+
+// onProgress recibe de 0 a 1, o null si el servidor no dice el tamaño. Si la conexión se corta, sigue desde
+// donde iba; si no puede, falla: nunca entrega un archivo a medias.
 async function download(url, { onProgress = () => {}, signal } = {}) {
-  const response = await fetch(url, { signal, credentials: "omit" });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  if (response.headers.get("content-type")?.startsWith("text/")) throw new Error("No es un vídeo");
-  const total = Number(response.headers.get("content-length")) || null;
   const chunks = [];
   let received = 0;
-  const reader = response.body.getReader();
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    received += value.length;
-    onProgress(total && Math.min(received / total, 1));
+  let total = null;
+
+  async function receive() {
+    const response = await fetch(url, { signal, credentials: "omit", ...(received && { headers: { Range: `bytes=${received}-` } }) });
+    if (received ? response.status !== 206 : !response.ok) throw new Error(`HTTP ${response.status}`);
+    if (response.headers.get("content-type")?.startsWith("text/")) throw new Error("No es un vídeo");
+    total ??= Number(response.headers.get("content-length")) || null;
+    const reader = response.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) return;
+      chunks.push(value);
+      received += value.length;
+      onProgress(total && Math.min(received / total, 1));
+    }
   }
-  if (!received || (total && received !== total)) throw new Error("Descarga incompleta");
-  return new Blob(chunks, { type: "video/mp4" });
+
+  for (let tries = 0; ; ) {
+    const before = received;
+    let failure = null;
+    try {
+      await receive();
+    } catch (error) {
+      failure = error;
+    }
+    if (!failure && received && (!total || received === total)) return new Blob(chunks, { type: "video/mp4" });
+    failure ??= new Error("Descarga incompleta");
+    if (received > before) tries = 0; // Avanza: los intentos solo cuentan si no llega nada.
+    const rejected = /^(HTTP|No es)/.test(failure.message);
+    const canResume = !rejected && (!received || (total && received < total));
+    if (signal?.aborted || !canResume || ++tries > RETRIES) throw failure;
+    await new Promise((resolve) => setTimeout(resolve, 500 * tries));
+  }
 }
 
 // Pregunta a media.js por el archivo del vídeo que se ve ahora mismo.
