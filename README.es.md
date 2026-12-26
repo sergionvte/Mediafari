@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="docs/imagenes/icono.png" width="112" alt="Icono de Calma">
+  <img src="docs/imagenes/icono.png" width="112" alt="Icono de Mediafari">
 </p>
 
-<h1 align="center">Calma</h1>
+<h1 align="center">Mediafari</h1>
 
-<p align="center">YouTube, X e Instagram en Safari, sin lo que sobra.</p>
+<p align="center">YouTube, X e Instagram a tu gusto, en Safari.</p>
 
 <p align="center"><a href="README.md">English</a> · Español</p>
 
 <p align="center">
-  <img src="docs/imagenes/ventana.png" width="340" alt="Ventana de Calma con el botón de PiP y los ajustes de reproducción">
+  <img src="docs/imagenes/ventana.png" width="340" alt="Ventana de Mediafari con el botón de PiP y los ajustes de reproducción">
 </p>
 
-Calma (antes CleanTube) es una extensión de Safari para Mac que quita distracciones de YouTube, X e Instagram y añade lo que les falta. Todo se activa o se quita por separado, y los cambios se ven al momento. Está en español e inglés, y sigue el idioma de Safari.
+Mediafari (antes CleanTube y Calma) es una extensión de Safari para Mac que te deja personalizar YouTube, X e Instagram: quita distracciones y añade lo que les falta. Todo se activa o se quita por separado, y los cambios se ven al momento. Está en español e inglés, y sigue el idioma de Safari.
 
 ## Qué hace
 
@@ -61,24 +61,24 @@ Calma/Tools/install.sh
 
 El script compila la extensión, la copia en `/Applications` y la abre. Después:
 
-1. En **Safari → Ajustes → Extensiones**, activa Calma.
+1. En **Safari → Ajustes → Extensiones**, activa Mediafari.
 2. Dale permiso para `youtube.com`, `x.com` e `instagram.com`, o solo para los que quieras.
 3. Cierra Safari con ⌘Q y vuelve a abrirlo.
 
 ### Desde una release
 
-1. Descarga `Calma-X.Y.Z.zip` y su `.sha256` desde [Releases](https://github.com/sergionvte/Calma/releases).
-2. Comprueba que el archivo llegó bien con `shasum -a 256 -c Calma-X.Y.Z.zip.sha256`.
-3. Descomprímelo, mueve `Calma.app` a Aplicaciones y ábrela.
+1. Descarga `Mediafari-X.Y.Z.zip` y su `.sha256` desde [Releases](https://github.com/sergionvte/Calma/releases).
+2. Comprueba que el archivo llegó bien con `shasum -a 256 -c Mediafari-X.Y.Z.zip.sha256`.
+3. Descomprímelo, mueve `Mediafari.app` a Aplicaciones y ábrela.
 4. En **Safari → Ajustes → Avanzado**, activa las funciones para desarrolladores web. Luego, en **Ajustes → Desarrollador**, activa **Permitir extensiones sin firmar**.
-5. Activa Calma en **Ajustes → Extensiones**.
+5. Activa Mediafari en **Ajustes → Extensiones**.
 
 > [!IMPORTANT]
 > Las releases llevan una firma local, sin identidad (*ad hoc*), y **no están notarizadas por Apple**. macOS puede bloquearlas al abrirlas, y Safari vuelve a desactivar las extensiones sin firmar cada vez que se cierra. Para usarla a diario, instálala desde el código.
 
 ## Privacidad
 
-Calma no recoge datos ni tiene servidor propio. Los ajustes se guardan en tu Mac. Solo se conecta a:
+Mediafari no recoge datos ni tiene servidor propio. Los ajustes se guardan en tu Mac. Solo se conecta a:
 
 - **YouTube**, para pedir los títulos originales.
 - **X e Instagram**, para guardar un vídeo cuando pulsas Descargar. Llega directamente de sus servidores.
@@ -124,6 +124,6 @@ Para publicar una versión, cambia `version` en `manifest.json`, añade su secci
 
 ## Créditos y licencia
 
-Los tramos patrocinados vienen de [SponsorBlock](https://sponsor.ajay.app), con licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Calma no tiene relación con YouTube, Google, X ni Instagram.
+Los tramos patrocinados vienen de [SponsorBlock](https://sponsor.ajay.app), con licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Mediafari no tiene relación con YouTube, Google, X ni Instagram.
 
 Todavía no se ha elegido una licencia. Mientras no haya un archivo `LICENSE`, se reservan todos los derechos.

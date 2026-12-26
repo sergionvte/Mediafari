@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Calma",
-  "version": "2.0.0",
+  "name": "Mediafari",
+  "version": "2.1.0",
   "description": "__MSG_description__",
   "default_locale": "en",
   "icons": {
@@ -10,7 +10,7 @@
     "512": "icons/icon-512.png"
   },
   "action": {
-    "default_title": "Calma",
+    "default_title": "Mediafari",
     "default_popup": "popup.html",
     "default_icon": "icons/toolbar.svg"
   },

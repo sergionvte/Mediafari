@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [SemVer](https://semver.org).
 
+## [2.1.0]
+
+### Changed
+- Calma is now called **Mediafari**, a name that says what it’s for: media sites in Safari, your way. Your settings are kept.
+- New icon: a closed eye instead of the play button.
+
 ## [2.0.0]
 
 CleanTube is now called **Calma**, because it no longer works only on YouTube. Your settings are kept. Safari will ask for permission for the new sites.
