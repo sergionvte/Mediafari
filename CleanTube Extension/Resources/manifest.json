@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CleanTube",
-  "version": "1.12",
+  "version": "1.12.0",
   "description": "Quita distracciones de YouTube y usa el audio original y los subtítulos que prefieras.",
   "icons": {
     "48": "icons/icon-48.png",
