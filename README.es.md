@@ -52,11 +52,11 @@ Necesitas **macOS 26 o posterior**. Está probada en macOS 27.3 con Safari 27.
 Hacen falta Xcode (probado con la versión 27.3) y una cuenta de Apple añadida en **Xcode → Settings → Accounts**, con un certificado *Apple Development*. Sirve una cuenta gratuita.
 
 ```bash
-git clone https://github.com/sergionvte/CleanTube.git
+git clone https://github.com/sergionvte/Calma.git
 ```
 
 ```bash
-CleanTube/Tools/install.sh
+Calma/Tools/install.sh
 ```
 
 El script compila la extensión, la copia en `/Applications` y la abre. Después:
@@ -67,7 +67,7 @@ El script compila la extensión, la copia en `/Applications` y la abre. Después
 
 ### Desde una release
 
-1. Descarga `Calma-X.Y.Z.zip` y su `.sha256` desde [Releases](https://github.com/sergionvte/CleanTube/releases).
+1. Descarga `Calma-X.Y.Z.zip` y su `.sha256` desde [Releases](https://github.com/sergionvte/Calma/releases).
 2. Comprueba que el archivo llegó bien con `shasum -a 256 -c Calma-X.Y.Z.zip.sha256`.
 3. Descomprímelo, mueve `Calma.app` a Aplicaciones y ábrela.
 4. En **Safari → Ajustes → Avanzado**, activa las funciones para desarrolladores web. Luego, en **Ajustes → Desarrollador**, activa **Permitir extensiones sin firmar**.
