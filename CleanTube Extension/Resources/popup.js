@@ -1,0 +1,222 @@
+const $ = (selector) => document.querySelector(selector);
+const store = browser.storage.local;
+
+addEventListener("keydown", ({ key }) => {
+  if (key === "Tab" || key.startsWith("Arrow")) document.documentElement.classList.add("keyboard");
+});
+
+// Interruptores, etiquetas e idioma
+const captions = $("#captions");
+const syncCaptionLang = () => {
+  $('[data-key="captionLang"]').hidden = !captions.checked;
+};
+captions.addEventListener("change", syncCaptionLang);
+
+store.get(DEFAULT_SETTINGS).then((settings) => {
+  for (const control of document.querySelectorAll("[data-key]")) {
+    const { key } = control.dataset;
+    const property = control.type === "checkbox" ? "checked" : "value";
+    control[property] = settings[key];
+    control.addEventListener("change", () => {
+      store.set({ [key]: control[property] });
+      showCounts();
+    });
+  }
+  syncCaptionLang();
+  $("#pick").before(...settings.hidden.map(customChip));
+  showCounts();
+  selectedFont = settings.font;
+  showFontName();
+});
+
+// Apartados plegables: se recuerda cuáles están abiertos.
+const sections = [...document.querySelectorAll("details")];
+store.get({ openSections: ["custom", "playback"] }).then(({ openSections }) => {
+  for (const section of sections) {
+    section.open = openSections.includes(section.dataset.section);
+    section.querySelector("summary").addEventListener("click", () => {
+      // El clic llega antes de que el apartado cambie.
+      const open = sections.filter((other) => (other === section ? !other.open : other.open));
+      store.set({ openSections: open.map(({ dataset }) => dataset.section) });
+    });
+  }
+});
+
+function showCounts() {
+  for (const name of ["hide", "custom"]) {
+    const chips = [...document.querySelectorAll(`[data-section="${name}"] .chip input`)];
+    const hidden = chips.filter(({ checked }) => checked).length;
+    $(`#${name}-count`).textContent = chips.length ? `${hidden} de ${chips.length} ocultos` : "";
+  }
+}
+
+// Elementos elegidos en la página: se muestran u ocultan sin perderlos, y × los quita de la lista.
+async function updateHidden(change) {
+  const { hidden } = await store.get({ hidden: [] });
+  await store.set({ hidden: change(hidden) });
+}
+
+function customChip({ selector, label, off }) {
+  const chip = document.createElement("div");
+  chip.className = "chip custom";
+  chip.title = label;
+
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.checked = !off;
+  input.setAttribute("aria-label", label);
+  input.addEventListener("change", () => {
+    showCounts();
+    updateHidden((list) =>
+      list.map((item) => (item.selector === selector ? { ...item, off: !input.checked } : item))
+    );
+  });
+
+  const name = document.createElement("span");
+  name.textContent = label;
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.title = "Quitar de la lista";
+  remove.setAttribute("aria-label", `Quitar ${label} de la lista`);
+  remove.innerHTML =
+    '<svg viewBox="0 0 8 8" width="8" height="8" aria-hidden="true"><path d="m1 1 6 6m0-6-6 6"/></svg>';
+  remove.addEventListener("click", async () => {
+    await updateHidden((list) => list.filter((item) => item.selector !== selector));
+    chip.remove();
+    showCounts();
+    $("#pick").focus();
+  });
+
+  chip.append(input, name, remove);
+  return chip;
+}
+
+async function askPage(type) {
+  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  return browser.tabs.sendMessage(tab.id, { type });
+}
+
+$("#pick").addEventListener("click", async () => {
+  try {
+    await askPage("pick");
+    window.close();
+  } catch {
+    $("#pick-error").hidden = false;
+  }
+});
+
+// Imagen dentro de imagen
+let pipActive = false;
+function showPip({ video, active }) {
+  pipActive = active;
+  $("#pip").disabled = !video;
+  $("#pip span").textContent = !video ? "Abre un vídeo para usar PiP" : active ? "Cerrar PiP" : "Abrir en PiP";
+}
+const askPip = (type) => askPage(type).catch(() => null).then((state) => state ?? { video: false, active: false });
+
+askPip("pip-state").then(showPip);
+$("#pip").addEventListener("click", async () => {
+  const state = await askPip("pip");
+  if (state.video && state.active !== pipActive) return window.close();
+  showPip(state);
+  $("#pip-note").textContent = "Safari pide un clic en la página: usa el botón PiP del reproductor.";
+  $("#pip-note").hidden = !state.video;
+});
+
+// Fuentes
+const PAGE_SIZE = 30;
+const fontList = $("#font-list");
+let selectedFont = "";
+let matches = [];
+let shown = 0;
+
+function showFontName() {
+  $("#font-name").textContent = selectedFont || "La de YouTube";
+}
+
+// Descarga solo las letras de los nombres, para verlos con su propia fuente.
+function loadPreviews(families) {
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = googleFontsUrl(families, [...new Set(families.join(""))].sort().join(""));
+  document.head.append(link);
+}
+
+function fontRow(family) {
+  const row = document.createElement("label");
+  row.className = "font";
+  row.innerHTML =
+    '<input type="radio" name="font"><span></span><svg viewBox="0 0 14 12" width="14" height="12" aria-hidden="true"><path d="m1.5 6.5 3.5 4 7.5-9"/></svg>';
+  const input = row.querySelector("input");
+  const name = row.querySelector("span");
+  name.textContent = family || "La de YouTube";
+  if (family) name.style.fontFamily = `"${CSS.escape(family)}", system-ui`;
+  input.checked = family === selectedFont;
+  input.addEventListener("change", () => {
+    selectedFont = family;
+    showFontName();
+    store.set({ font: family });
+  });
+  return row;
+}
+
+function showMore() {
+  const page = matches.slice(shown, shown + PAGE_SIZE);
+  if (!page.length) return;
+  shown += page.length;
+  const families = page.filter(Boolean);
+  if (families.length) loadPreviews(families);
+  fontList.append(...page.map(fontRow));
+}
+
+// Primero el nombre exacto, luego los que empiezan igual; dentro de cada grupo, los más usados.
+function rank(family, query) {
+  const name = family.toLowerCase();
+  return name === query ? 0 : name.startsWith(query) ? 1 : 2;
+}
+
+function searchFonts() {
+  const query = $("#search").value.trim().toLowerCase();
+  // Sin búsqueda, primero la de YouTube y la elegida.
+  matches = query
+    ? GOOGLE_FONTS.filter((family) => family.toLowerCase().includes(query)).sort(
+        (a, b) => rank(a, query) - rank(b, query)
+      )
+    : [...new Set(["", selectedFont, ...GOOGLE_FONTS])];
+  shown = 0;
+  fontList.replaceChildren();
+  fontList.scrollTop = 0;
+  showMore();
+  if (!matches.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Ninguna fuente se llama así. Prueba con otra parte del nombre.";
+    fontList.append(empty);
+  }
+}
+
+let searchTimer;
+$("#search").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(searchFonts, 150);
+});
+fontList.addEventListener("scroll", () => {
+  if (fontList.scrollTop + fontList.clientHeight > fontList.scrollHeight - 300) showMore();
+});
+
+function showView(fonts) {
+  // Misma altura en ambas vistas: la ventana no salta al cambiar.
+  if (fonts) $("#fonts").style.height = `${$("#home").offsetHeight}px`;
+  $("#home").hidden = fonts;
+  $("#fonts").hidden = !fonts;
+}
+$("#open-fonts").addEventListener("click", () => {
+  showView(true);
+  $("#search").value = "";
+  searchFonts();
+  $("#search").focus();
+});
+$("#back").addEventListener("click", () => {
+  showView(false);
+  $("#open-fonts").focus();
+});

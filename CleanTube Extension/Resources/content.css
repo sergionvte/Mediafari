@@ -1,0 +1,206 @@
+/* Chat de los directos */
+html[data-ytl~="chat"] :is(ytd-live-chat-frame, #chat-container) {
+  display: none !important;
+}
+/* En modo cine YouTube reserva una columna para el chat: se libera si no hay otro panel abierto */
+html[data-ytl~="chat"]
+  ytd-watch-flexy[live-chat-present-and-expanded]:not(:has(#panels [visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]))
+  #panels-full-bleed-container {
+  display: none !important;
+}
+/* …y la parte de abajo recupera también ese ancho */
+html[data-ytl~="chat"]
+  ytd-watch-flexy[fixed-panels][live-chat-present-and-expanded]:not(:has(#panels [visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]))
+  #columns {
+  padding-right: 0 !important;
+}
+
+/* Tarjeta «Chat en vivo» junto a la descripción */
+html[data-ytl~="chat"] ytd-watch-flexy[live-chat-present-and-expanded] #teaser-carousel {
+  display: none !important;
+}
+
+/* Shorts: menú, estantes, resultados sueltos y pestaña de los canales */
+html[data-ytl~="shorts"] :is(
+  ytd-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+  ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-reel-shelf-renderer,
+  grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  yt-lockup-view-model:has(a[href^="/shorts/"]),
+  yt-tab-shape[tab-title="Shorts"]
+) {
+  display: none !important;
+}
+
+/* Publicaciones de los canales en la búsqueda y la portada */
+html[data-ytl~="posts"] :is(ytd-shelf-renderer, ytd-rich-section-renderer, ytd-rich-item-renderer):has(ytd-post-renderer) {
+  display: none !important;
+}
+
+/* Descripción original en lugar de la traducida (la escribe original.js) */
+html[data-ytl~="original"] #description-inline-expander[data-cleantube]
+  :is(#expanded, #snippet-text) > :not(.cleantube-description),
+html:not([data-ytl~="original"]) .cleantube-description {
+  display: none !important;
+}
+.cleantube-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cleantube-description a { color: var(--yt-spec-call-to-action, #3ea6ff); text-decoration: none; }
+
+/* Sección «Más» del menú lateral, reconocida por sus enlaces y no por el idioma */
+html[data-ytl~="more"] ytd-guide-collapsible-section-entry-renderer:has(
+  a[href="/premium"], a[href^="https://music.youtube.com"], a[href^="https://www.youtubekids.com"]
+) {
+  display: none !important;
+}
+
+html[data-ytl~="more"] ytd-mini-guide-entry-renderer:has(a[href="#"]) {
+  display: none !important;
+}
+
+/* Categorías de la portada */
+html[data-ytl~="homeChips"] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer {
+  display: none !important;
+}
+
+/* La franja translúcida superior deja de reservar la altura de las categorías */
+html[data-ytl~="homeChips"]
+  ytd-app:has(ytd-browse[page-subtype="home"]:not([hidden])) #frosted-glass {
+  height: 56px !important;
+}
+
+/* Tipos de vídeo en la búsqueda (el botón Filtros se mantiene) */
+html[data-ytl~="searchChips"] ytd-search-header-renderer #chip-bar {
+  display: none !important;
+}
+html[data-ytl~="searchChips"] ytd-search-header-renderer #filter-button {
+  margin-left: auto !important;
+}
+
+/* Botón Crear. «Acceder» también es un ytd-button-renderer, pero lleva enlace */
+html[data-ytl~="create"] ytd-masthead #end #buttons > ytd-button-renderer:not(:has(a[href])) {
+  display: none !important;
+}
+
+/* Búsqueda por voz */
+html[data-ytl~="mic"] ytd-masthead #voice-search-button {
+  display: none !important;
+}
+
+/* Patrocinados de la portada, la búsqueda y la barra lateral */
+html[data-ytl~="ads"] :is(
+  ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+  ytd-ad-slot-renderer,
+  ytd-companion-slot-renderer,
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+  #player-ads,
+  #masthead-ad
+) {
+  display: none !important;
+}
+
+/* Avisos emergentes de YouTube Premium y YouTube Music */
+html[data-ytl~="premium"] :is(
+  yt-mealbar-promo-renderer,
+  tp-yt-paper-dialog:has(> yt-mealbar-promo-renderer)
+) {
+  display: none !important;
+}
+
+/* Sugerencias */
+html[data-ytl~="promos"] ytd-browse[page-subtype="home"]
+  ytd-rich-section-renderer:not(:has(ytm-shorts-lockup-view-model)) {
+  display: none !important;
+}
+html[data-ytl~="endscreen"] :is(.ytp-ce-element, .ytp-ce-hide-button-container, .ytp-endscreen-content, .ytp-fullscreen-grid) {
+  display: none !important;
+}
+html[data-ytl~="comments"] ytd-watch-flexy ytd-comments {
+  display: none !important;
+}
+html[data-ytl~="related"] ytd-watch-flexy #related {
+  display: none !important;
+}
+
+/* Límite de recomendados: YouTube carga más (de 20 en 20) cuando este elemento, el último de la
+   lista, queda a la vista. Escondido, no carga nada. Algunas tandas traen algún vídeo menos. */
+html[data-ytl-related="20"] ytd-watch-next-secondary-results-renderer ytd-continuation-item-renderer:nth-child(n + 17),
+html[data-ytl-related="40"] ytd-watch-next-secondary-results-renderer ytd-continuation-item-renderer:nth-child(n + 37),
+html[data-ytl-related="60"] ytd-watch-next-secondary-results-renderer ytd-continuation-item-renderer:nth-child(n + 57),
+html[data-ytl-related="100"] ytd-watch-next-secondary-results-renderer ytd-continuation-item-renderer:nth-child(n + 97),
+html[data-ytl-related="200"] ytd-watch-next-secondary-results-renderer ytd-continuation-item-renderer:nth-child(n + 197) {
+  display: none !important;
+}
+
+/* Por debajo de una tanda no se carga ninguna más. Los que sobran los marca related.js */
+html[data-ytl-related="5"] ytd-watch-next-secondary-results-renderer ytd-continuation-item-renderer,
+html[data-ytl-related="10"] ytd-watch-next-secondary-results-renderer ytd-continuation-item-renderer,
+html[data-ytl-related="15"] ytd-watch-next-secondary-results-renderer ytd-continuation-item-renderer,
+[data-cleantube-extra] {
+  display: none !important;
+}
+
+/* Aviso al saltar un patrocinio */
+.cleantube-toast {
+  position: absolute;
+  z-index: 60;
+  right: 16px;
+  bottom: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  background: rgb(28 28 30 / 92%);
+  color: #fff;
+  font-size: 13px;
+}
+.cleantube-toast button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 18%);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cleantube-toast button:focus-visible { outline: 2px solid #fff; }
+
+/* Menú de subtítulos acortado (captions-menu.js). Sin la clase vuelven las medidas de YouTube */
+.cleantube-short .cleantube-extra { display: none !important; }
+.ytp-panel.cleantube-short,
+.cleantube-short .ytp-panel-menu {
+  height: auto !important;
+}
+.ytp-panel.cleantube-short { max-height: var(--cleantube-max) !important; }
+.ytp-settings-menu:has(.cleantube-short) { height: var(--cleantube-height) !important; }
+
+/* Botón de PiP del reproductor */
+.ytp-button.cleantube-pip { display: inline-flex; align-items: center; justify-content: center; }
+.cleantube-pip svg { flex: none; width: 24px; height: 24px; }
+.cleantube-pip path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.cleantube-pip rect { fill: #fff; }
+
+/* Botón para amplificar el sonido, junto al volumen */
+#movie_player .ytp-button.cleantube-boost {
+  align-self: center;
+  flex: none;
+  width: 50px;
+  height: 40px;
+  margin: 0 0 0 8px;
+  padding: 0;
+  border-radius: 20px;
+  background: rgb(0 0 0 / 30%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 40px;
+  text-align: center;
+}
+#movie_player .cleantube-boost.cleantube-on { background: #d9303b; }
+#movie_player .cleantube-boost.cleantube-unavailable { color: rgb(255 255 255 / 55%); text-decoration: line-through; }

@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1d1d1f, #f5f5f7);
+  --muted: light-dark(#66666b, #a1a1a6);
+  --fill: light-dark(rgb(0 0 0 / 7%), rgb(255 255 255 / 13%));
+  --card: light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 7%));
+  --line: light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 12%));
+  --red: light-dark(#d12833, #ff5a64);
+  font: 13px/1.3 -apple-system, system-ui, sans-serif;
+  color: var(--text);
+  accent-color: #e0303a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; width: 340px; max-width: 100%; cursor: default; -webkit-user-select: none; user-select: none; }
+main { padding: 12px; }
+/* Por encima de 600 px Safari añade su propia barra, cambia el ancho y corta el borde derecho:
+   la ventana se queda siempre por debajo y lo que se desplaza es la lista. */
+#home { display: flex; flex-direction: column; max-height: 584px; }
+#groups { flex: 1; min-height: 0; margin: 0 -12px -12px; padding: 0 12px 12px; overflow: hidden auto; scrollbar-width: none; mask: linear-gradient(#000 calc(100% - 12px), transparent); }
+
+#pip { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; height: 36px; margin-bottom: 10px; border-radius: 10px; background: light-dark(#d12833, #d9303b); color: #fff; font-weight: 600; }
+#pip:active { filter: brightness(0.88); }
+#pip:disabled { background: var(--card); color: var(--muted); filter: none; }
+#pip .solid { fill: currentColor; stroke: none; }
+#pip-note { margin: 0 4px 10px; color: var(--muted); }
+h1, h3, p { margin: 0; }
+h1, .title { font-size: 15px; font-weight: 600; line-height: 1.2; }
+h3 { margin-bottom: 7px; font-size: 12px; font-weight: 500; color: var(--muted); }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; }
+svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Safari enfoca el primer elemento al abrir la ventana: el marco solo sale si se usa el teclado */
+:focus { outline: none; }
+.keyboard :focus-visible, .keyboard .chip:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* Apartados plegables */
+details, #open-fonts { border-radius: 10px; background: var(--card); }
+details { margin-bottom: 8px; padding: 0 12px; }
+details[open] { padding-bottom: 12px; }
+[data-section="playback"][open] { padding-bottom: 4px; }
+summary, #open-fonts { display: flex; align-items: center; gap: 8px; width: 100%; height: 42px; text-align: left; list-style: none; }
+#open-fonts { padding: 0 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 0 2px;
+  border: solid var(--muted);
+  border-width: 0 1.8px 1.8px 0;
+  rotate: -45deg;
+  transition: rotate 0.16s ease-out;
+}
+[open] > summary::after { rotate: 45deg; }
+summary h1, #open-fonts .title { flex: 1; }
+.count, .hint { color: var(--muted); }
+.count { font-variant-numeric: tabular-nums; }
+section { margin-top: 12px; }
+#open-fonts svg { margin-right: 1px; color: var(--muted); }
+
+/* Etiquetas: rellena = se ve en YouTube; tachada = oculta */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip, #pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px transparent;
+  background: var(--fill);
+}
+.chip input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+.chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+.chip span::after {
+  content: "";
+  position: absolute;
+  z-index: -1; /* La raya pasa por detrás para que el nombre se siga leyendo */
+  inset: calc(50% - 0.5px) 6px auto;
+  height: 1.5px;
+  background: var(--red);
+  opacity: 0.6;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.16s ease-out;
+}
+.chip:has(:checked) { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }
+.chip :checked + span::after { scale: 1 1; }
+.custom { padding-right: 0; }
+.custom span::after { right: 26px; }
+.custom button { position: relative; flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 14px; color: var(--muted); }
+.custom button:hover { color: var(--text); }
+#pick { background: light-dark(#d12833, #d9303b); color: #fff; font-weight: 600; }
+#pick:active { filter: brightness(0.88); }
+#pick-error { margin-top: 8px; color: var(--red); }
+
+.row { display: flex; align-items: center; gap: 10px; min-height: 31px; }
+.row + .row { border-top: 1px solid var(--line); }
+.row > :first-child { flex: 1; min-width: 0; }
+.row :is(input, select) { flex: none; margin: 0; }
+#font-name { overflow: hidden; max-width: 190px; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+
+/* Selector de fuentes */
+#fonts { display: flex; flex-direction: column; min-height: 420px; padding-bottom: 0; }
+#fonts header { display: flex; align-items: center; gap: 4px; margin-left: -8px; }
+#back { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 14px; }
+#back:active { background: var(--fill); }
+#search { -webkit-user-select: text; user-select: text; appearance: none; width: 100%; height: 30px; margin: 10px 0 8px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--fill); }
+#search::placeholder { color: var(--muted); }
+#font-list { flex: 1; overflow-y: auto; margin: 0 -12px; padding: 0 4px 12px; }
+.font { position: relative; display: flex; align-items: center; min-height: 38px; padding: 0 8px; border-radius: 8px; font-size: 17px; }
+.font input { position: absolute; inset: 0; opacity: 0; margin: 0; }
+.font span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.6; pointer-events: none; }
+.font:hover { background: var(--fill); }
+.keyboard .font:has(:focus-visible) { outline: 2px solid var(--red); outline-offset: -2px; }
+.font svg { visibility: hidden; color: var(--red); pointer-events: none; }
+.font :checked ~ svg { visibility: visible; }
+#font-list p { padding: 10px 8px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { .chip span::after, summary::after { transition: none; } }

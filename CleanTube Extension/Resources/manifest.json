@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "CleanTube",
+  "version": "1.12",
+  "description": "Quita distracciones de YouTube y usa el audio original y los subtítulos que prefieras.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png",
+    "512": "icons/icon-512.png"
+  },
+  "action": {
+    "default_title": "CleanTube",
+    "default_popup": "popup.html",
+    "default_icon": "icons/toolbar.svg"
+  },
+  "permissions": ["storage", "unlimitedStorage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["settings.js", "picker.js", "related.js", "content.js", "pip.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["player.js", "original.js", "captions-menu.js", "boost.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
