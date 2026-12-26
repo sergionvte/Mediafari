@@ -11,7 +11,7 @@ const DEFAULT_SETTINGS = {
   audio: true,
   original: true, // Títulos, portadas y descripciones sin traducir
   captions: true,
-  captionLang: "es",
+  captionLang: say("es", "en"),
   ads: true,
   premium: true, // Avisos para contratar Premium
   skipAds: true,

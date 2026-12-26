@@ -3,6 +3,7 @@
 // guarda una copia del audio que YouTube descarga, se decodifica aparte y se reproduce amplificada y
 // sincronizada con el vídeo. Si algo no encaja, vuelve a sonar el original.
 (() => {
+  const say = (spanish, english) => (navigator.language.startsWith("es") ? spanish : english);
   const LEVELS = [1, 1.5, 2, 3, 4];
   const RATES = [48000, 44100]; // Cada una con su salida: así no hay que convertir y no quedan chasquidos
   const AHEAD = 4; // Segundos preparados: en una pestaña oculta los temporizadores van más lentos
@@ -451,14 +452,15 @@
 
   function unavailable() {
     if (!video?.currentSrc || video.readyState < 3) return "";
-    if (video.playbackRate !== 1) return "solo a velocidad normal";
-    return currentTrack() ? "" : "no disponible en este vídeo";
+    if (video.playbackRate !== 1) return say("solo a velocidad normal", "only at normal speed");
+    return currentTrack() ? "" : say("no disponible en este vídeo", "not available for this video");
   }
 
   function showLevel() {
     const reason = level > 1 ? unavailable() : "";
-    const text = `${level * 100} %`;
-    const title = reason ? `Amplificar sonido: ${reason}` : "Amplificar sonido";
+    const text = say(`${level * 100} %`, `${level * 100}%`);
+    const name = say("Amplificar sonido", "Boost volume");
+    const title = reason ? `${name}: ${reason}` : name;
     // Se llama a menudo: sin cambios no se toca la página, para no despertar a quien la vigila.
     if (button.title === title && button.textContent === text) return;
     button.firstChild.textContent = text;

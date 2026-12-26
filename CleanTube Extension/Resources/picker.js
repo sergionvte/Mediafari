@@ -85,7 +85,7 @@ function labelFor(el) {
     el.id ||
     el.localName;
   const short = text.replace(/\s+/g, " ").trim().slice(0, 50) || el.localName;
-  return card && card !== el ? `${short} (en todos los vídeos)` : short;
+  return card && card !== el ? `${short} (${say("en todos los vídeos", "on every video")})` : short;
 }
 
 // Del elemento señalado hacia fuera. De varios contenedores del mismo tamaño se queda el exterior.
@@ -134,8 +134,8 @@ function startPicking({ save, undo }) {
     </style>
     <div class="boxes"></div>
     <div class="bar" role="status">
-      <div><div class="status">Haz clic en lo que quieras ocultar</div><div class="hint">↑ abarca más · ↓ abarca menos · Esc para terminar</div></div>
-      <button class="undo" hidden>Deshacer</button><button class="done">Listo</button>
+      <div><div class="status">${say("Haz clic en lo que quieras ocultar", "Click what you want to hide")}</div><div class="hint">${say("↑ abarca más · ↓ abarca menos · Esc para terminar", "↑ select more · ↓ select less · Esc to finish")}</div></div>
+      <button class="undo" hidden>${say("Deshacer", "Undo")}</button><button class="done">${say("Listo", "Done")}</button>
     </div>`;
   document.documentElement.append(host);
   const boxes = shadow.querySelector(".boxes");
@@ -187,7 +187,7 @@ function startPicking({ save, undo }) {
       if (!target) return;
       save(target);
       history.push(target.selector);
-      status.textContent = `Oculto: ${target.label}`;
+      status.textContent = `${say("Oculto", "Hidden")}: ${target.label}`;
       undoButton.hidden = false;
       boxes.replaceChildren();
       pointed = target = null;
@@ -215,7 +215,7 @@ function startPicking({ save, undo }) {
   shadow.querySelector(".done").addEventListener("click", stop);
   undoButton.addEventListener("click", () => {
     undo(history.pop());
-    status.textContent = "Recuperado";
+    status.textContent = say("Recuperado", "Restored");
     undoButton.hidden = !history.length;
   });
   stopPicking = stop;

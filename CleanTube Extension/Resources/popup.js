@@ -5,6 +5,16 @@ addEventListener("keydown", ({ key }) => {
   if (key === "Tab" || key.startsWith("Arrow")) document.documentElement.classList.add("keyboard");
 });
 
+// El HTML está en español y lleva al lado su versión en inglés.
+if (!inSpanish) {
+  document.documentElement.lang = "en";
+  for (const element of document.querySelectorAll("[data-en]")) element.textContent = element.dataset.en;
+  for (const element of document.querySelectorAll("[data-en-label]")) {
+    element.setAttribute("aria-label", element.dataset.enLabel);
+    if (element.placeholder) element.placeholder = element.dataset.enLabel;
+  }
+}
+
 // Interruptores, etiquetas e idioma
 const captions = $("#captions");
 const syncCaptionLang = () => {
@@ -46,7 +56,7 @@ function showCounts() {
   for (const name of ["hide", "custom"]) {
     const chips = [...document.querySelectorAll(`[data-section="${name}"] .chip input`)];
     const hidden = chips.filter(({ checked }) => checked).length;
-    $(`#${name}-count`).textContent = chips.length ? `${hidden} de ${chips.length} ocultos` : "";
+    $(`#${name}-count`).textContent = chips.length ? say(`${hidden} de ${chips.length} ocultos`, `${hidden} of ${chips.length} hidden`) : "";
   }
 }
 
@@ -77,8 +87,8 @@ function customChip({ selector, label, off }) {
 
   const remove = document.createElement("button");
   remove.type = "button";
-  remove.title = "Quitar de la lista";
-  remove.setAttribute("aria-label", `Quitar ${label} de la lista`);
+  remove.title = say("Quitar de la lista", "Remove from the list");
+  remove.setAttribute("aria-label", say(`Quitar ${label} de la lista`, `Remove ${label} from the list`));
   remove.innerHTML =
     '<svg viewBox="0 0 8 8" width="8" height="8" aria-hidden="true"><path d="m1 1 6 6m0-6-6 6"/></svg>';
   remove.addEventListener("click", async () => {
@@ -111,7 +121,11 @@ let pipActive = false;
 function showPip({ video, active }) {
   pipActive = active;
   $("#pip").disabled = !video;
-  $("#pip span").textContent = !video ? "Abre un vídeo para usar PiP" : active ? "Cerrar PiP" : "Abrir en PiP";
+  $("#pip span").textContent = !video
+    ? say("Abre un vídeo para usar PiP", "Open a video to use PiP")
+    : active
+      ? say("Cerrar PiP", "Close PiP")
+      : say("Abrir en PiP", "Open in PiP");
 }
 const askPip = (type) => askPage(type).catch(() => null).then((state) => state ?? { video: false, active: false });
 
@@ -120,7 +134,10 @@ $("#pip").addEventListener("click", async () => {
   const state = await askPip("pip");
   if (state.video && state.active !== pipActive) return window.close();
   showPip(state);
-  $("#pip-note").textContent = "Safari pide un clic en la página: usa el botón PiP del reproductor.";
+  $("#pip-note").textContent = say(
+    "Safari pide un clic en la página: usa el botón PiP del reproductor.",
+    "Safari needs a click on the page: use the PiP button in the player."
+  );
   $("#pip-note").hidden = !state.video;
 });
 
@@ -132,7 +149,7 @@ let matches = [];
 let shown = 0;
 
 function showFontName() {
-  $("#font-name").textContent = selectedFont || "La de YouTube";
+  $("#font-name").textContent = selectedFont || say("La de YouTube", "YouTube’s own");
 }
 
 // Descarga solo las letras de los nombres, para verlos con su propia fuente.
@@ -150,7 +167,7 @@ function fontRow(family) {
     '<input type="radio" name="font"><span></span><svg viewBox="0 0 14 12" width="14" height="12" aria-hidden="true"><path d="m1.5 6.5 3.5 4 7.5-9"/></svg>';
   const input = row.querySelector("input");
   const name = row.querySelector("span");
-  name.textContent = family || "La de YouTube";
+  name.textContent = family || say("La de YouTube", "YouTube’s own");
   if (family) name.style.fontFamily = `"${CSS.escape(family)}", system-ui`;
   input.checked = family === selectedFont;
   input.addEventListener("change", () => {
@@ -190,7 +207,10 @@ function searchFonts() {
   showMore();
   if (!matches.length) {
     const empty = document.createElement("p");
-    empty.textContent = "Ninguna fuente se llama así. Prueba con otra parte del nombre.";
+    empty.textContent = say(
+      "Ninguna fuente se llama así. Prueba con otra parte del nombre.",
+      "No font has that name. Try another part of the name."
+    );
     fontList.append(empty);
   }
 }

@@ -1,5 +1,6 @@
 // Se ejecuta en el contexto de la página para poder usar la API del reproductor.
 (() => {
+  const say = (spanish, english) => (navigator.language.startsWith("es") ? spanish : english);
   const RETRY_MS = 500;
   const MAX_TRIES = 20;
   let currentId = null; // Vídeo ya tratado: solo actuamos una vez, para respetar los cambios manuales.
@@ -202,13 +203,13 @@
     toast.className = "cleantube-toast";
     toast.setAttribute("role", "status");
     const button = document.createElement("button");
-    button.textContent = "Verlo";
+    button.textContent = say("Verlo", "Watch it");
     button.addEventListener("click", (event) => {
       event.stopPropagation(); // Que el reproductor no se pause.
       undo();
       toast.remove();
     });
-    toast.append("Patrocinio saltado", button);
+    toast.append(say("Patrocinio saltado", "Sponsor skipped"), button);
     player.append(toast);
     setTimeout(() => toast.remove(), 6000);
   }
@@ -216,6 +217,7 @@
   // Al cambiar la calidad en la ventana de CleanTube se aplica al vídeo abierto.
   let lastQuality = null;
   new MutationObserver(() => {
+  const say = (spanish, english) => (navigator.language.startsWith("es") ? spanish : english);
     const quality = setting("data-ytl-quality");
     if (quality === lastQuality) return;
     lastQuality = quality;

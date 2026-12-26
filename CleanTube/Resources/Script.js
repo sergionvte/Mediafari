@@ -1,9 +1,21 @@
+// La página está en inglés; en un Mac en español se traduce aquí.
+const spanish = navigator.language.startsWith("es") && {
+    "state-on": "La extensión CleanTube está activada. Puedes desactivarla en Safari → Ajustes → Extensiones.",
+    "state-off": "La extensión CleanTube está desactivada. Puedes activarla en Safari → Ajustes → Extensiones.",
+    "state-unknown": "Puedes activar la extensión CleanTube en Safari → Ajustes → Extensiones.",
+    "open-preferences": "Salir y abrir los ajustes de Safari…",
+};
+
 function show(enabled, useSettingsInsteadOfPreferences) {
     if (useSettingsInsteadOfPreferences) {
         document.getElementsByClassName('state-on')[0].innerText = "CleanTube’s extension is currently on. You can turn it off in the Extensions section of Safari Settings.";
         document.getElementsByClassName('state-off')[0].innerText = "CleanTube’s extension is currently off. You can turn it on in the Extensions section of Safari Settings.";
         document.getElementsByClassName('state-unknown')[0].innerText = "You can turn on CleanTube’s extension in the Extensions section of Safari Settings.";
         document.getElementsByClassName('open-preferences')[0].innerText = "Quit and Open Safari Settings…";
+    }
+
+    for (const [name, text] of Object.entries(spanish || {})) {
+        document.getElementsByClassName(name)[0].innerText = text;
     }
 
     if (typeof enabled === "boolean") {

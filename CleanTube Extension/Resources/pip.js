@@ -6,7 +6,7 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "ytp-button cleantube-pip";
-    button.title = "Imagen dentro de imagen (PiP)";
+    button.title = say("Imagen dentro de imagen (PiP)", "Picture in Picture (PiP)");
     button.setAttribute("aria-label", button.title);
 
     const icon = document.createElementNS(SVG, "svg");

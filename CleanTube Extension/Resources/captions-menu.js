@@ -1,5 +1,6 @@
 // Menú de subtítulos del reproductor: solo español e inglés, y «Más idiomas» para ver el resto.
 (() => {
+  const say = (spanish, english) => (navigator.language.startsWith("es") ? spanish : english);
   const labelOf = (item) => item.querySelector(".ytp-menuitem-label")?.textContent.trim() ?? "";
   const languageOf = (code) => code.split("-")[0];
   const isLatin = (code) => /^es-(419|MX|US)$/.test(code);
@@ -57,7 +58,7 @@
     more.setAttribute("aria-checked", "false");
     const label = document.createElement("div");
     label.className = "ytp-menuitem-label";
-    label.textContent = "Más idiomas";
+    label.textContent = say("Más idiomas", "More languages");
     more.append(label);
     more.addEventListener("click", (event) => {
       event.stopPropagation();

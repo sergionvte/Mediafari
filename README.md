@@ -1,37 +1,39 @@
 <p align="center">
-  <img src="docs/imagenes/icono.png" width="112" alt="Icono de CleanTube">
+  <img src="docs/imagenes/icono.png" width="112" alt="CleanTube icon">
 </p>
 
 <h1 align="center">CleanTube</h1>
 
-<p align="center">YouTube en Safari, sin lo que sobra.</p>
+<p align="center">YouTube in Safari, without the clutter.</p>
+
+<p align="center">English · <a href="README.es.md">Español</a></p>
 
 <p align="center">
-  <img src="docs/imagenes/ventana.png" width="340" alt="Ventana de CleanTube con el botón de PiP y los ajustes de reproducción">
+  <img src="docs/imagenes/popup.png" width="340" alt="CleanTube popup with the PiP button and the playback settings">
 </p>
 
-CleanTube es una extensión de Safari para Mac que quita distracciones de YouTube y añade lo que le falta. Todo se activa o se quita por separado, y los cambios se ven al momento.
+CleanTube is a Safari extension for Mac that removes distractions from YouTube and adds what’s missing. Everything can be turned on or off separately, and changes apply instantly. It’s available in English and Spanish, and follows Safari’s language.
 
-## Qué hace
+## What it does
 
-| Apartado | Opciones |
+| Section | Options |
 |---|---|
-| **Ocultar** | Shorts, resultados patrocinados, avisos de Premium, botón Crear, micrófono, sección «Más», categorías, tipos de vídeo, publicaciones, promociones, chat en directo, comentarios, recomendados y vídeos al final |
-| **Elegido por ti** | Señala cualquier elemento de la página para ocultarlo. Se recuerda, y puedes volver a mostrarlo cuando quieras |
-| **Saltar** | Anuncios, en cuanto YouTube permite omitirlos, y patrocinios dentro del vídeo |
-| **Idioma** | Audio, títulos, portadas y descripciones originales; subtítulos en español o inglés, con un menú de idiomas corto |
-| **Reproducción** | Calidad fija, velocidad recordada por canal, sin reproducción automática y Shorts como vídeo normal |
-| **Recomendados** | Límite de 5 a 200 vídeos, o sin límite |
-| **Reproductor** | Botón de PiP y botón para subir el volumen hasta el 400 % |
-| **Fuente** | Más de 1.600 familias de Google Fonts |
+| **Hide** | Shorts, sponsored results, Premium offers, Create button, microphone, “More” section, categories, video types, posts, promotions, live chat, comments, recommended videos and end screen videos |
+| **Chosen by you** | Point at any element on the page to hide it. It’s remembered, and you can show it again whenever you want |
+| **Skip** | Ads, as soon as YouTube allows skipping them, and sponsors inside the video |
+| **Language** | Original audio, titles, thumbnails and descriptions; subtitles in Spanish or English, with a short language menu |
+| **Playback** | Fixed quality, speed remembered per channel, no autoplay, and Shorts as regular videos |
+| **Recommended** | Limit from 5 to 200 videos, or no limit |
+| **Player** | PiP button and a button to boost the volume up to 400% |
+| **Font** | More than 1,600 Google Fonts families |
 
-## Instalación
+## Installation
 
-Necesitas **macOS 26 o posterior**. Está probada en macOS 27.3 con Safari 27.
+You need **macOS 26 or later**. Tested on macOS 27.3 with Safari 27.
 
-### Desde el código (recomendado)
+### From source (recommended)
 
-Hacen falta Xcode (probado con la versión 27.3) y una cuenta de Apple añadida en **Xcode → Settings → Accounts**, con un certificado *Apple Development*. Sirve una cuenta gratuita.
+You need Xcode (tested with version 27.3) and an Apple account added in **Xcode → Settings → Accounts**, with an *Apple Development* certificate. A free account works.
 
 ```bash
 git clone https://github.com/sergionvte/CleanTube.git
@@ -41,59 +43,60 @@ git clone https://github.com/sergionvte/CleanTube.git
 CleanTube/Tools/install.sh
 ```
 
-El script compila la extensión, la copia en `/Applications` y la abre. Después:
+The script builds the extension, copies it to `/Applications` and opens it. Then:
 
-1. En **Safari → Ajustes → Extensiones**, activa CleanTube.
-2. Dale permiso para `youtube.com`.
-3. Cierra Safari con ⌘Q y vuelve a abrirlo.
+1. In **Safari → Settings → Extensions**, turn on CleanTube.
+2. Allow it on `youtube.com`.
+3. Quit Safari with ⌘Q and open it again.
 
-### Desde una release
+### From a release
 
-1. Descarga `CleanTube-X.Y.Z.zip` y su `.sha256` desde [Releases](https://github.com/sergionvte/CleanTube/releases).
-2. Comprueba que el archivo llegó bien con `shasum -a 256 -c CleanTube-X.Y.Z.zip.sha256`.
-3. Descomprímelo, mueve `CleanTube.app` a Aplicaciones y ábrela.
-4. En **Safari → Ajustes → Avanzado**, activa las funciones para desarrolladores web. Luego, en **Ajustes → Desarrollador**, activa **Permitir extensiones sin firmar**.
-5. Activa CleanTube en **Ajustes → Extensiones**.
+1. Download `CleanTube-X.Y.Z.zip` and its `.sha256` from [Releases](https://github.com/sergionvte/CleanTube/releases).
+2. Check that the file arrived intact with `shasum -a 256 -c CleanTube-X.Y.Z.zip.sha256`.
+3. Unzip it, move `CleanTube.app` to Applications and open it.
+4. In **Safari → Settings → Advanced**, turn on the features for web developers. Then, in **Settings → Developer**, turn on **Allow unsigned extensions**.
+5. Turn on CleanTube in **Settings → Extensions**.
 
 > [!IMPORTANT]
-> Las releases llevan una firma local, sin identidad (*ad hoc*), y **no están notarizadas por Apple**. macOS puede bloquearlas al abrirlas, y Safari vuelve a desactivar las extensiones sin firmar cada vez que se cierra. Para usarla a diario, instálala desde el código.
+> Releases have a local signature, with no identity (*ad hoc*), and **aren’t notarized by Apple**. macOS may block them when you open them, and Safari turns unsigned extensions off again every time it quits. For daily use, install it from source.
 
-## Privacidad
+## Privacy
 
-CleanTube no recoge datos ni tiene servidor propio. Los ajustes se guardan en tu Mac. Solo se conecta a:
+CleanTube doesn’t collect data and has no server of its own. Settings are stored on your Mac. It only connects to:
 
-- **YouTube**, para pedir los títulos originales.
-- **[SponsorBlock](https://sponsor.ajay.app)**, para saber dónde están los patrocinios. Envía 4 caracteres de un hash, no el vídeo que ves. Se apaga con «Saltar patrocinios del vídeo».
-- **Google Fonts**, solo si eliges una fuente o abres la lista de fuentes.
+- **YouTube**, to get the original titles.
+- **[SponsorBlock](https://sponsor.ajay.app)**, to find out where the sponsors are. It sends 4 characters of a hash, not the video you’re watching. Turn it off with “Skip in-video sponsors”.
+- **Google Fonts**, only if you choose a font or open the font list.
 
-## Límites conocidos
+## Known limitations
 
-- El volumen por encima del 100 % solo funciona a velocidad normal.
-- El botón de PiP de la ventana puede fallar si abriste el vídeo desde un enlace directo; el del reproductor funciona siempre.
-- Los fragmentos de descripción de la búsqueda siguen traducidos.
-- YouTube cambia a menudo: una opción puede dejar de funcionar hasta que se actualice la extensión.
+- Volume above 100% only works at normal speed.
+- The PiP button in the popup may fail if you opened the video from a direct link; the one in the player always works.
+- Description snippets in search are still translated.
+- YouTube changes often: an option may stop working until the extension is updated.
 
-## Desarrollo
+## Development
 
-El código de la extensión está en `CleanTube Extension/Resources`, en JavaScript y CSS sin dependencias:
+The extension’s code is in `CleanTube Extension/Resources`, in JavaScript and CSS with no dependencies. Comments are in Spanish.
 
-| Archivo | Qué hace |
+| File | What it does |
 |---|---|
-| `settings.js` | Ajustes y valores por defecto |
-| `content.js`, `content.css` | Aplican los ajustes a la página |
-| `player.js` | Audio, subtítulos, calidad, velocidad, anuncios y patrocinios |
-| `original.js` | Títulos, portadas y descripciones originales |
-| `captions-menu.js` | Menú de subtítulos corto |
-| `boost.js` | Volumen por encima del 100 % |
-| `related.js` | Límite de recomendados |
-| `pip.js` | Botón de PiP |
-| `picker.js` | Selector para ocultar elementos |
-| `popup.*`, `fonts.js` | Ventana de la extensión y lista de fuentes |
+| `i18n.js`, `_locales/` | Spanish or English, depending on Safari’s language |
+| `settings.js` | Settings and default values |
+| `content.js`, `content.css` | Apply the settings to the page |
+| `player.js` | Audio, subtitles, quality, speed, ads and sponsors |
+| `original.js` | Original titles, thumbnails and descriptions |
+| `captions-menu.js` | Short subtitles menu |
+| `boost.js` | Volume above 100% |
+| `related.js` | Recommended videos limit |
+| `pip.js` | PiP button |
+| `picker.js` | Picker for hiding elements |
+| `popup.*`, `fonts.js` | Extension popup and font list |
 
-Para publicar una versión, cambia `version` en `manifest.json`, añade su sección a [CHANGELOG.md](CHANGELOG.md), sube los cambios a `main` y ejecuta `Tools/release.sh --publicar`.
+To publish a version, change `version` in `manifest.json`, add its section to [CHANGELOG.md](CHANGELOG.md), push the changes to `main` and run `Tools/release.sh --publicar`.
 
-## Créditos y licencia
+## Credits and license
 
-Los tramos patrocinados vienen de [SponsorBlock](https://sponsor.ajay.app), con licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). CleanTube no tiene relación con YouTube ni con Google.
+Sponsored segments come from [SponsorBlock](https://sponsor.ajay.app), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). CleanTube isn’t affiliated with YouTube or Google.
 
-Todavía no se ha elegido una licencia. Mientras no haya un archivo `LICENSE`, se reservan todos los derechos.
+No license has been chosen yet. As long as there’s no `LICENSE` file, all rights are reserved.

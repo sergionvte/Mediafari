@@ -9,72 +9,72 @@
   <main id="home">
     <button id="pip" type="button" disabled>
       <svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M8 13H3.5A2.5 2.5 0 0 1 1 10.5v-7A2.5 2.5 0 0 1 3.5 1h11A2.5 2.5 0 0 1 17 3.5V5"/><rect class="solid" x="10.5" y="8" width="8.5" height="7" rx="1.5"/></svg>
-      <span>Abrir en PiP</span>
+      <span data-en="Open in PiP">Abrir en PiP</span>
     </button>
     <p id="pip-note" role="status" hidden></p>
     <div id="groups">
     <details data-section="hide">
-      <summary><h1>Ocultar</h1><span class="count" id="hide-count"></span></summary>
-      <p class="hint">Pulsa para tachar lo que no quieras ver.</p>
+      <summary><h1 data-en="Hide">Ocultar</h1><span class="count" id="hide-count"></span></summary>
+      <p class="hint" data-en="Click to cross out what you don’t want to see.">Pulsa para tachar lo que no quieras ver.</p>
 
     <section aria-labelledby="everywhere">
-      <h3 id="everywhere">En todo YouTube</h3>
+      <h3 id="everywhere" data-en="Across YouTube">En todo YouTube</h3>
       <div class="chips">
         <label class="chip"><input type="checkbox" data-key="shorts"><span>Shorts</span></label>
-        <label class="chip"><input type="checkbox" data-key="ads"><span>Patrocinados</span></label>
-        <label class="chip"><input type="checkbox" data-key="premium"><span>Avisos de Premium</span></label>
-        <label class="chip"><input type="checkbox" data-key="create"><span>Botón Crear</span></label>
-        <label class="chip"><input type="checkbox" data-key="mic"><span>Micrófono</span></label>
-        <label class="chip"><input type="checkbox" data-key="more"><span>Sección «Más»</span></label>
+        <label class="chip"><input type="checkbox" data-key="ads"><span data-en="Sponsored">Patrocinados</span></label>
+        <label class="chip"><input type="checkbox" data-key="premium"><span data-en="Premium offers">Avisos de Premium</span></label>
+        <label class="chip"><input type="checkbox" data-key="create"><span data-en="Create button">Botón Crear</span></label>
+        <label class="chip"><input type="checkbox" data-key="mic"><span data-en="Microphone">Micrófono</span></label>
+        <label class="chip"><input type="checkbox" data-key="more"><span data-en="“More” section">Sección «Más»</span></label>
       </div>
     </section>
 
     <section aria-labelledby="browsing">
-      <h3 id="browsing">En la portada y la búsqueda</h3>
+      <h3 id="browsing" data-en="On the home page and in search">En la portada y la búsqueda</h3>
       <div class="chips">
-        <label class="chip"><input type="checkbox" data-key="homeChips"><span>Categorías</span></label>
-        <label class="chip"><input type="checkbox" data-key="searchChips"><span>Tipos de vídeo</span></label>
-        <label class="chip"><input type="checkbox" data-key="posts"><span>Publicaciones</span></label>
-        <label class="chip"><input type="checkbox" data-key="promos"><span>Promociones</span></label>
+        <label class="chip"><input type="checkbox" data-key="homeChips"><span data-en="Categories">Categorías</span></label>
+        <label class="chip"><input type="checkbox" data-key="searchChips"><span data-en="Video types">Tipos de vídeo</span></label>
+        <label class="chip"><input type="checkbox" data-key="posts"><span data-en="Posts">Publicaciones</span></label>
+        <label class="chip"><input type="checkbox" data-key="promos"><span data-en="Promotions">Promociones</span></label>
       </div>
     </section>
 
     <section aria-labelledby="watching">
-      <h3 id="watching">Al ver un vídeo</h3>
+      <h3 id="watching" data-en="While watching a video">Al ver un vídeo</h3>
       <div class="chips">
-        <label class="chip"><input type="checkbox" data-key="chat"><span>Chat en directo</span></label>
-        <label class="chip"><input type="checkbox" data-key="comments"><span>Comentarios</span></label>
-        <label class="chip"><input type="checkbox" data-key="related"><span>Recomendados</span></label>
-        <label class="chip"><input type="checkbox" data-key="endscreen"><span>Vídeos al final</span></label>
+        <label class="chip"><input type="checkbox" data-key="chat"><span data-en="Live chat">Chat en directo</span></label>
+        <label class="chip"><input type="checkbox" data-key="comments"><span data-en="Comments">Comentarios</span></label>
+        <label class="chip"><input type="checkbox" data-key="related"><span data-en="Recommended">Recomendados</span></label>
+        <label class="chip"><input type="checkbox" data-key="endscreen"><span data-en="End screen videos">Vídeos al final</span></label>
       </div>
     </section>
     </details>
 
     <details data-section="custom">
-      <summary><h1>Elegido por ti</h1><span class="count" id="custom-count"></span></summary>
+      <summary><h1 data-en="Chosen by you">Elegido por ti</h1><span class="count" id="custom-count"></span></summary>
       <div class="chips" id="custom-chips">
-        <button id="pick" type="button">Elegir en la página</button>
+        <button id="pick" type="button" data-en="Choose on the page">Elegir en la página</button>
       </div>
-      <p id="pick-error" role="alert" hidden>Abre YouTube en esta pestaña y recárgala para elegir un elemento.</p>
+      <p id="pick-error" role="alert" hidden data-en="Open YouTube in this tab and reload it to choose an element.">Abre YouTube en esta pestaña y recárgala para elegir un elemento.</p>
     </details>
 
     <details data-section="playback">
-      <summary><h1>Reproducción</h1></summary>
-      <label class="row"><span>Omitir anuncios</span><input type="checkbox" switch data-key="skipAds"></label>
-      <label class="row"><span>Saltar patrocinios del vídeo</span><input type="checkbox" switch data-key="sponsors"></label>
-      <label class="row"><span>Audio original</span><input type="checkbox" switch data-key="audio"></label>
-      <label class="row"><span>Títulos y portadas originales</span><input type="checkbox" switch data-key="original"></label>
+      <summary><h1 data-en="Playback">Reproducción</h1></summary>
+      <label class="row"><span data-en="Skip ads">Omitir anuncios</span><input type="checkbox" switch data-key="skipAds"></label>
+      <label class="row"><span data-en="Skip in-video sponsors">Saltar patrocinios del vídeo</span><input type="checkbox" switch data-key="sponsors"></label>
+      <label class="row"><span data-en="Original audio">Audio original</span><input type="checkbox" switch data-key="audio"></label>
+      <label class="row"><span data-en="Original titles and thumbnails">Títulos y portadas originales</span><input type="checkbox" switch data-key="original"></label>
       <div class="row">
-        <label for="captions">Subtítulos</label>
-        <select data-key="captionLang" aria-label="Idioma de los subtítulos">
-          <option value="es">Español</option>
-          <option value="en">Inglés</option>
+        <label for="captions" data-en="Subtitles">Subtítulos</label>
+        <select data-key="captionLang" aria-label="Idioma de los subtítulos" data-en-label="Subtitle language">
+          <option value="es" data-en="Spanish">Español</option>
+          <option value="en" data-en="English">Inglés</option>
         </select>
         <input id="captions" type="checkbox" switch data-key="captions">
       </div>
-      <label class="row"><span>Calidad</span>
+      <label class="row"><span data-en="Quality">Calidad</span>
         <select data-key="quality">
-          <option value="auto">Automática</option>
+          <option value="auto" data-en="Automatic">Automática</option>
           <option value="hd2160">4K</option>
           <option value="hd1440">1440p</option>
           <option value="hd1080">1080p</option>
@@ -82,26 +82,26 @@
           <option value="large">480p</option>
         </select>
       </label>
-      <label class="row"><span>Límite de recomendados</span>
+      <label class="row"><span data-en="Recommended limit">Límite de recomendados</span>
         <select data-key="relatedLimit">
-          <option value="5">5 vídeos</option>
-          <option value="10">10 vídeos</option>
-          <option value="15">15 vídeos</option>
-          <option value="20">20 vídeos</option>
-          <option value="40">40 vídeos</option>
-          <option value="60">60 vídeos</option>
-          <option value="100">100 vídeos</option>
-          <option value="200">200 vídeos</option>
-          <option value="">Sin límite</option>
+          <option value="5" data-en="5 videos">5 vídeos</option>
+          <option value="10" data-en="10 videos">10 vídeos</option>
+          <option value="15" data-en="15 videos">15 vídeos</option>
+          <option value="20" data-en="20 videos">20 vídeos</option>
+          <option value="40" data-en="40 videos">40 vídeos</option>
+          <option value="60" data-en="60 videos">60 vídeos</option>
+          <option value="100" data-en="100 videos">100 vídeos</option>
+          <option value="200" data-en="200 videos">200 vídeos</option>
+          <option value="" data-en="No limit">Sin límite</option>
         </select>
       </label>
-      <label class="row"><span>Quitar reproducción automática</span><input type="checkbox" switch data-key="noAutoplay"></label>
-      <label class="row"><span>Recordar velocidad de cada canal</span><input type="checkbox" switch data-key="channelSpeed"></label>
-      <label class="row"><span>Abrir Shorts como vídeo normal</span><input type="checkbox" switch data-key="shortsAsVideo"></label>
+      <label class="row"><span data-en="Turn off autoplay">Quitar reproducción automática</span><input type="checkbox" switch data-key="noAutoplay"></label>
+      <label class="row"><span data-en="Remember speed per channel">Recordar velocidad de cada canal</span><input type="checkbox" switch data-key="channelSpeed"></label>
+      <label class="row"><span data-en="Open Shorts as regular videos">Abrir Shorts como vídeo normal</span><input type="checkbox" switch data-key="shortsAsVideo"></label>
     </details>
 
     <button id="open-fonts" type="button">
-      <span class="title">Fuente</span><span id="font-name"></span>
+      <span class="title" data-en="Font">Fuente</span><span id="font-name"></span>
       <svg viewBox="0 0 8 12" width="7" height="11" aria-hidden="true"><path d="m1.5 1 5 5-5 5"/></svg>
     </button>
     </div>
@@ -109,15 +109,16 @@
 
   <main id="fonts" hidden>
     <header>
-      <button id="back" type="button" aria-label="Volver">
+      <button id="back" type="button" aria-label="Volver" data-en-label="Back">
         <svg viewBox="0 0 8 12" width="8" height="12" aria-hidden="true"><path d="m6.5 1-5 5 5 5"/></svg>
       </button>
-      <h1>Fuente</h1>
+      <h1 data-en="Font">Fuente</h1>
     </header>
-    <input id="search" type="search" placeholder="Buscar en Google Fonts" aria-label="Buscar en Google Fonts" autocomplete="off" spellcheck="false">
-    <div id="font-list" role="radiogroup" aria-label="Fuente"></div>
+    <input id="search" type="search" placeholder="Buscar en Google Fonts" aria-label="Buscar en Google Fonts" data-en-label="Search Google Fonts" autocomplete="off" spellcheck="false">
+    <div id="font-list" role="radiogroup" aria-label="Fuente" data-en-label="Font"></div>
   </main>
 
+  <script src="i18n.js"></script>
   <script src="settings.js"></script>
   <script src="fonts.js"></script>
   <script src="popup.js"></script>
