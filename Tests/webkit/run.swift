@@ -3,7 +3,8 @@
 // <página>: una URL, «archivo.html@URL» (el archivo se sirve como si fuera esa URL),
 //           o «popup@…» para probar la ventana de la extensión sobre esa página.
 // La prueba dispone de check(condición, motivo), until(función, segundos), sleep(ms), configure(ajustes)
-// y message(tipo), que devuelve la respuesta de la pestaña.
+// y message(tipo), que devuelve la respuesta de la pestaña. En la página, icon() da el color del icono
+// de la barra: «gris», «color» o «ninguno».
 import AppKit
 import WebKit
 
@@ -51,6 +52,7 @@ struct Failure: Error, CustomStringConvertible { let description: String }
     const painting = () => Promise.race([new Promise((resolve) => requestAnimationFrame(() => resolve(true))), sleep(400)]);
     check(await until(painting, 10), "la página está frenada: no pinta fotogramas");
     const configure = async (settings) => { window.__settings = JSON.stringify(settings); await until(() => !window.__settings); await sleep(600); };
+    const icon = async () => { window.__icon = "?"; await until(() => window.__icon !== "?", 5); return window.__icon; };
     // Envía un mensaje a la pestaña, como hace la ventana de la extensión.
     const message = async (type) => { window.__reply = null; window.__message = type; return until(() => window.__reply, 5); };
     """
@@ -105,6 +107,19 @@ struct Failure: Error, CustomStringConvertible { let description: String }
     } else if let url = URL(string: page) {
       web.load(URLRequest(url: url))
     }
+  }
+
+  // Safari pinta de azul los iconos grises; los que llevan color los deja como son.
+  func iconKind(_ context: WKWebExtensionContext) -> String {
+    guard let tiff = context.action(for: window.tab)?.icon(for: CGSize(width: 32, height: 32))?.tiffRepresentation,
+      let image = NSBitmapImageRep(data: tiff) else { return "ninguno" }
+    for x in 0..<image.pixelsWide {
+      for y in 0..<image.pixelsHigh {
+        guard let color = image.colorAt(x: x, y: y)?.usingColorSpace(.deviceRGB), color.alphaComponent > 0.5 else { continue }
+        if color.saturationComponent > 0.1 { return "color" }
+      }
+    }
+    return "gris"
   }
 
   func save(_ settings: String, from background: WKWebView) async throws {
@@ -168,6 +183,9 @@ struct Failure: Error, CustomStringConvertible { let description: String }
             "const [tab] = await browser.tabs.query({ active: true }); return JSON.stringify(await browser.tabs.sendMessage(tab.id, { type }) ?? {})",
             arguments: ["type": type], contentWorld: .page) as? String
           _ = try? await target.evaluateJavaScript("window.__message = ''; window.__reply = \(reply ?? "{ error: true }")")
+        }
+        if (try? await target.evaluateJavaScript("window.__icon === '?'") as? Bool) == true {
+          _ = try? await target.evaluateJavaScript("window.__icon = '\(iconKind(context))'")
         }
         guard let settings = try? await target.evaluateJavaScript("window.__settings || ''") as? String, !settings.isEmpty else { continue }
         try? await save(settings, from: background)

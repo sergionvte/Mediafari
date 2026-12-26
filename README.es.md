@@ -116,6 +116,7 @@ El código de la extensión está en `CleanTube Extension/Resources`, en JavaScr
 | `related.js` | Límite de recomendados |
 | `pip.js` | Botón de PiP |
 | `picker.js` | Selector para ocultar elementos |
+| `background.js` | Icono de la barra |
 | `popup.*`, `fonts.js` | Ventana de la extensión y lista de fuentes |
 
 `Tools/test.sh` pasa las pruebas; necesita Node, Xcode y conexión a internet.

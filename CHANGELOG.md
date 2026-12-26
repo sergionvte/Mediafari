@@ -2,6 +2,11 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [SemVer](https://semver.org).
 
+## [2.2.0]
+
+### Changed
+- The toolbar icon opens its eye halfway on YouTube, X and Instagram, and stays closed everywhere else.
+
 ## [2.1.0]
 
 ### Changed

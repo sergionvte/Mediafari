@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mediafari",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "__MSG_description__",
   "default_locale": "en",
   "icons": {
@@ -15,6 +15,7 @@
     "default_icon": "icons/toolbar.svg"
   },
   "permissions": ["storage", "unlimitedStorage"],
+  "background": { "scripts": ["background.js"], "persistent": false },
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],

@@ -79,6 +79,11 @@ browser.storage.onChanged.addListener((changes) => {
 
 const updateHidden = (change) => writeSettings(store, SITE.id, ({ hidden }) => ({ hidden: change(hidden) }));
 
+// El icono de la barra se entreabre; también al volver atrás, que no carga la página de nuevo.
+const showActive = () => browser.runtime.sendMessage({ type: "active" }).catch(() => {});
+showActive();
+window.addEventListener("pageshow", ({ persisted }) => persisted && showActive());
+
 // El vídeo que se está viendo: el que está en PiP, el que se reproduce o el que queda a la vista.
 function currentVideo() {
   const videos = [...document.querySelectorAll("video")].filter((video) => video.readyState > 0);

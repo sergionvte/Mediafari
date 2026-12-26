@@ -116,6 +116,7 @@ The extension’s code is in `CleanTube Extension/Resources`, in JavaScript and 
 | `related.js` | Recommended videos limit |
 | `pip.js` | PiP button |
 | `picker.js` | Picker for hiding elements |
+| `background.js` | Toolbar icon |
 | `popup.*`, `fonts.js` | Extension popup and font list |
 
 `Tools/test.sh` runs the tests; it needs Node, Xcode and an internet connection.
