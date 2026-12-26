@@ -2,6 +2,16 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [SemVer](https://semver.org).
 
+## [2.0.0]
+
+CleanTube is now called **Calma**, because it no longer works only on YouTube. Your settings are kept. Safari will ask for permission for the new sites.
+
+### Added
+- **X:** hides trends, who to follow, ads and Premium offers.
+- **Instagram:** hides Reels in the menu, suggested posts and accounts, and ads.
+- **Download** and PiP buttons on X and Instagram videos. YouTube has no download button.
+- The font and the picker for hiding elements also work on X and Instagram, with separate settings for each site.
+
 ## [1.13.0]
 
 ### Added

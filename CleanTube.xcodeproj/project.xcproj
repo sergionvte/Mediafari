@@ -95,7 +95,7 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/CleanTube.app", "id": "31BA41E330E0115C0086B4F7", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/Calma.app", "id": "31BA41E330E0115C0086B4F7", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/CleanTube Extension.appex", "id": "31BA41FE30E0115D0086B4F7", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "CleanTube/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
@@ -104,7 +104,7 @@
     {
       "name": "CleanTube",
       "id": "31BA41E230E0115C0086B4F7",
-      "product": "Products/CleanTube.app",
+      "product": "Products/Calma.app",
       "product-type": "application",
       "dependencies": [
         "CleanTube Extension",
@@ -131,7 +131,7 @@
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "CleanTube/Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "CleanTube",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Calma",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
         "INFOPLIST_KEY_NSMainStoryboardFile": "Main",
         "INFOPLIST_KEY_NSPrincipalClass": "NSApplication",
@@ -140,7 +140,7 @@
           "$(inherited)",
           "@executable_path/../Frameworks",
         ],
-        "MARKETING_VERSION": "1.13.0",
+        "MARKETING_VERSION": "2.0.0",
         "OTHER_LDFLAGS": [
           "-framework",
           "SafariServices",
@@ -148,7 +148,7 @@
           "WebKit",
         ],
         "PRODUCT_BUNDLE_IDENTIFIER": "com.personal.cleantube",
-        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "PRODUCT_NAME": "Calma",
         "REGISTER_APP_GROUPS": "YES",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
@@ -175,7 +175,7 @@
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "CleanTube Extension/Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "CleanTube Extension",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Calma",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
@@ -183,7 +183,7 @@
           "@executable_path/../../../../Frameworks",
         ],
         "MACOSX_DEPLOYMENT_TARGET": "26.0",
-        "MARKETING_VERSION": "1.13.0",
+        "MARKETING_VERSION": "2.0.0",
         "OTHER_LDFLAGS": [
           "-framework",
           "SafariServices",

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila CleanTube con tu certificado de desarrollo, la copia en Aplicaciones y la abre.
+# Compila Calma con tu certificado de desarrollo, la copia en Aplicaciones y la abre.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,12 +13,21 @@ fi
 
 xcodebuild -quiet -project CleanTube.xcodeproj -scheme CleanTube -configuration Release \
   -derivedDataPath build DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic build
-app=build/Build/Products/Release/CleanTube.app
+app=build/Build/Products/Release/Calma.app
 codesign --verify --deep --strict "$app"
 
-osascript -e 'quit app "CleanTube"' || true
-rm -rf /Applications/CleanTube.app
-ditto "$app" /Applications/CleanTube.app
+# Calma se llamaba CleanTube: se retiran las dos copias, pero solo si son de esta extensión.
+for old in /Applications/Calma.app /Applications/CleanTube.app; do
+  [[ -d $old ]] || continue
+  if [[ $(plutil -extract CFBundleIdentifier raw "$old/Contents/Info.plist") == com.personal.cleantube ]]; then
+    osascript -e "quit app \"$old\"" || true
+    rm -rf "$old"
+  elif [[ $old == */Calma.app ]]; then
+    echo "Ya hay otra app llamada Calma en Aplicaciones: no se toca ni se instala." >&2
+    exit 1
+  fi
+done
+ditto "$app" /Applications/Calma.app
 rm -rf build
-open /Applications/CleanTube.app
+open /Applications/Calma.app
 echo "Instalada. Cierra Safari con ⌘Q y vuelve a abrirlo."
