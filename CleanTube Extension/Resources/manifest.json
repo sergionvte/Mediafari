@@ -37,7 +37,7 @@
     {
       "matches": ["https://www.instagram.com/*"],
       "js": ["i18n.js", "settings.js", "sites/instagram.js", "picker.js", "shared.js", "download.js", "video-buttons.js"],
-      "css": ["video-buttons.css"],
+      "css": ["video-buttons.css", "sites/instagram.css"],
       "run_at": "document_start"
     },
     {

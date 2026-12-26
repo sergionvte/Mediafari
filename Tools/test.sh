@@ -28,6 +28,7 @@ page botones "Tests/pages/download.html@https://x.com/home" download.js - es-MX
 page video-x "Tests/pages/media.html@https://x.com/home" media.js -
 page video-instagram "Tests/pages/media.html@https://www.instagram.com/" media.js -
 page x Tests/pages/x.html@https://x.com/home x.js -
+page instagram Tests/pages/instagram.html@https://www.instagram.com/ instagram.js -
 page popup-es "popup@$blank@https://www.youtube.com/" popup.js - es-MX
 page popup-en "popup@$blank@https://www.youtube.com/" popup.js - en-US
 wait; slot=0

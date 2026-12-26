@@ -7,6 +7,12 @@
   <div class="player"><div><video id="v2" style="width:480px;height:270px"></video></div><div class="cover"></div></div></article>
 <article data-testid="tweet" id="directo"><a href="/ana/status/43"><time>1 h</time></a>
   <div class="player"><div><video id="v3" style="width:480px;height:270px"></video></div><div class="cover"></div></div></article>
+<article id="carrusel"><div class="player" style="width:480px;height:270px;overflow:hidden">
+  <ul style="position:relative;width:480px;height:270px;margin:0;padding:0;list-style:none">
+    <li style="position:absolute;width:480px;height:270px"><video id="s1" style="width:480px;height:270px"></video></li>
+    <li style="position:absolute;width:480px;height:270px;translate:480px"><video id="s2" style="width:480px;height:270px"></video></li>
+    <li style="position:absolute;width:480px;height:270px;translate:960px">foto</li>
+  </ul></div></article>
 <script>
   window.clicks = 0;
   // Como X: un clic en cualquier parte abre la publicación.
@@ -17,4 +23,7 @@
   give(v1, "https://video.twimg.com/amplify_video/2135778482311340032/vid/avc1/480x270/h3tS4NyhHfGZk8yZ.mp4?tag=29");
   give(v2, "https://video.twimg.com/no-existe.mp4");
   give(v3);
+  give(s1, "https://video.twimg.com/primero.mp4");
+  give(s2, "https://video.twimg.com/segundo.mp4");
+  window.slide = (n) => document.querySelectorAll("#carrusel li").forEach((li, i) => { li.style.translate = `${(i - n) * 480}px`; });
 </script>

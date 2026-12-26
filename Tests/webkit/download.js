@@ -23,6 +23,27 @@ if (check(await until(() => host("bueno") && host("roto") && host("directo"), 3)
   v2.dispatchEvent(new Event("playing"));
   check(button("roto").hidden, "ofrece el vídeo anterior");
 
+  // Carrusel, con las diapositivas dentro de una lista de su mismo tamaño: manda la que se ve.
+  [s1, s2].forEach((video) => video.dispatchEvent(new Event("loadedmetadata")));
+  carrusel.scrollIntoView({ block: "center" });
+  const asked = [];
+  document.addEventListener("calma-find", ({ target }) => asked.push(target.id));
+  const chosen = async (n) => {
+    slide(n);
+    await sleep(50);
+    const box = carrusel.querySelector(".player").getBoundingClientRect();
+    const shown = document.elementFromPoint(box.right - 20, box.top + 24);
+    asked.length = 0;
+    const download = shown.shadowRoot?.querySelector(".download");
+    download?.click();
+    download?.click(); // Cancela
+    return asked[0] ?? null;
+  };
+  for (const [n, expected] of [[0, "s1"], [1, "s2"], [2, null], [0, "s1"]]) {
+    const got = await chosen(n);
+    check(got === expected, `diapositiva ${n}: descarga ${got}`);
+  }
+
   await configure({ x: { download: false } });
   check(!document.documentElement.getAttribute("data-ytl").includes("download"), "no se aplica el ajuste");
   check(button("bueno").hidden, "con la opción apagada sigue el botón");

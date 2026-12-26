@@ -29,11 +29,13 @@ const TEXT = {
 };
 
 // El contenedor más exterior del mismo tamaño que el vídeo: queda por encima de los controles de la web.
+// Nunca abarca dos vídeos, como pasaría en un carrusel.
 function frameOf(video) {
   const { offsetWidth: width, offsetHeight: height } = video;
   let frame = video.parentElement;
   for (let node = frame; node && node.localName !== "article" && node !== document.body; node = node.parentElement) {
     if (Math.abs(node.offsetWidth - width) > 2 || Math.abs(node.offsetHeight - height) > 2) break;
+    if (node.querySelectorAll("video").length > 1) break;
     if (getComputedStyle(node).position !== "static") frame = node;
   }
   return frame;

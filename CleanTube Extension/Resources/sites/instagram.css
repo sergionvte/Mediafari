@@ -1,0 +1,27 @@
+/* Instagram. Cada opción activa es una palabra de <html data-ytl="…">. */
+
+/* Reels: su acceso en el menú, sin tocar lo que contiene también Inicio o Explorar */
+html[data-ytl~="reels"] body :has(a[href="/reels/"]):not(:has(a[href="/"], a[href="/explore/"])) {
+  display: none !important;
+}
+
+/* Cuentas sugeridas de la columna derecha */
+html[data-ytl~="suggested"] div:has(a[href^="/explore/people"]):not(:has(footer, nav, article, main)) {
+  display: none !important;
+}
+
+/* Publicaciones sugeridas (las marca instagram.js) y anuncios, que enlazan a Facebook Ads y no llevan fecha.
+   Con display: none Instagram pierde la posición y salta al principio: se quedan con altura cero. */
+html[data-ytl~="suggested"] article[data-calma="suggested"],
+html[data-ytl~="ads"] article:not(:has(time)):has(a[href^="https://www.facebook.com/ads"]) {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+}
+
+/* Arriba está la cabecera de la publicación, con su menú: los botones van debajo */
+calma-video { top: 56px; right: 12px; }

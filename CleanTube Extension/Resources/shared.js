@@ -56,7 +56,7 @@ function applySettings() {
   // Una regla por elemento: si una deja de ser válida, no afecta a las demás.
   const rules = settings.hidden
     .filter(({ off }) => !off)
-    .map(({ selector }) => `${selector} { display: none !important; }`);
+    .map(({ selector }) => `${selector} { ${SITE.hideRule?.(selector) ?? "display: none !important"}; }`);
   if (settings.font) rules.push(fontRule(settings.font));
   const css = rules.join("\n");
   if (customStyle.textContent !== css) customStyle.textContent = css;
