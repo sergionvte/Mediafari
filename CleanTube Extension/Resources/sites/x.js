@@ -1,6 +1,7 @@
 // X: lo que shared.js, picker.js y los botones de vídeo necesitan saber de este sitio.
 const SITE = {
   id: "x",
+  embedFonts: true,
 
   // Selector visual
   cards: 'article[data-testid="tweet"]',

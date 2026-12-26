@@ -4,6 +4,7 @@ const USER_LINK = /^\/([\w.]+)\/(?:reels\/)?$/;
 
 const SITE = {
   id: "instagram",
+  embedFonts: true,
 
   // Autor e identificador de la publicación, para el nombre del archivo.
   post(video) {

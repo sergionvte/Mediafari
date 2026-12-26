@@ -13,7 +13,31 @@ function fontRule(font) {
   }`;
 }
 
+// X e Instagram bloquean las fuentes de otros servidores: aquí las descarga la extensión y las registra ella.
+let embeddedFont = "";
+async function embedFont(font) {
+  if (font === embeddedFont) return;
+  embeddedFont = font;
+  const answer = await fetch(googleFontsUrl([font]));
+  const faces = fontFaces(await answer.text());
+  // Las fuentes variables usan el mismo archivo para todos los grosores.
+  const files = new Map();
+  for (const { url } of faces) {
+    if (!files.has(url)) files.set(url, fetch(url).then((file) => file.arrayBuffer()));
+  }
+  await Promise.all(
+    faces.map(async ({ url, weight, unicodeRange }) => {
+      const face = new FontFace(font, await files.get(url), { weight, ...(unicodeRange && { unicodeRange }) });
+      document.fonts.add(await face.load());
+    })
+  );
+}
+
 function applyFont({ font }) {
+  if (SITE.embedFonts) {
+    if (font) embedFont(font).catch(() => (embeddedFont = "")); // Sin conexión queda la de reserva.
+    return;
+  }
   if (!font) return fontLink.remove();
   const url = googleFontsUrl([font]);
   if (fontLink.href !== url) fontLink.href = url;

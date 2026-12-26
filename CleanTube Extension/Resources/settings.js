@@ -65,3 +65,16 @@ function googleFontsUrl(families, text) {
   if (text) url.searchParams.set("text", text);
   return url.href;
 }
+
+// Los archivos que describe una hoja de Google Fonts; si vienen por alfabetos, solo los latinos.
+function fontFaces(css) {
+  const blocks = [...css.matchAll(/(?:\/\*\s*([\w-]+)\s*\*\/\s*)?@font-face\s*{([^}]+)}/g)];
+  return blocks
+    .filter(([, subset]) => !subset || subset.startsWith("latin"))
+    .map(([, , rules]) => ({
+      url: rules.match(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/)?.[1],
+      weight: rules.match(/font-weight:\s*([^;]+);/)?.[1],
+      unicodeRange: rules.match(/unicode-range:\s*([^;]+);/)?.[1],
+    }))
+    .filter(({ url }) => url);
+}
