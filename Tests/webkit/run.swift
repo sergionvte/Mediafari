@@ -2,7 +2,8 @@
 //   run <extensión> <página> <prueba.js> <ajustes JSON|-> [captura.png] [-AppleLanguages '(en-US)']
 // <página>: una URL, «archivo.html@URL» (el archivo se sirve como si fuera esa URL),
 //           o «popup@…» para probar la ventana de la extensión sobre esa página.
-// La prueba dispone de check(condición, motivo), until(función, segundos), sleep(ms) y configure(ajustes).
+// La prueba dispone de check(condición, motivo), until(función, segundos), sleep(ms), configure(ajustes)
+// y message(tipo), que devuelve la respuesta de la pestaña.
 import AppKit
 import WebKit
 
@@ -50,6 +51,8 @@ struct Failure: Error, CustomStringConvertible { let description: String }
     const painting = () => Promise.race([new Promise((resolve) => requestAnimationFrame(() => resolve(true))), sleep(400)]);
     check(await until(painting, 10), "la página está frenada: no pinta fotogramas");
     const configure = async (settings) => { window.__settings = JSON.stringify(settings); await until(() => !window.__settings); await sleep(600); };
+    // Envía un mensaje a la pestaña, como hace la ventana de la extensión.
+    const message = async (type) => { window.__reply = null; window.__message = type; return until(() => window.__reply, 5); };
     """
 
   func webExtensionController(_ controller: WKWebExtensionController, openWindowsFor context: WKWebExtensionContext) -> [any WKWebExtensionWindow] { [window] }
@@ -150,6 +153,12 @@ struct Failure: Error, CustomStringConvertible { let description: String }
     let sync = Task { @MainActor in
       while !Task.isCancelled {
         try? await Task.sleep(for: .milliseconds(150))
+        if let type = try? await target.evaluateJavaScript("window.__message || ''") as? String, !type.isEmpty {
+          let reply = try? await background.callAsyncJavaScript(
+            "const [tab] = await browser.tabs.query({ active: true }); return JSON.stringify(await browser.tabs.sendMessage(tab.id, { type }) ?? {})",
+            arguments: ["type": type], contentWorld: .page) as? String
+          _ = try? await target.evaluateJavaScript("window.__message = ''; window.__reply = \(reply ?? "{ error: true }")")
+        }
         guard let settings = try? await target.evaluateJavaScript("window.__settings || ''") as? String, !settings.isEmpty else { continue }
         try? await save(settings, from: background)
         _ = try? await target.evaluateJavaScript("window.__settings = ''")

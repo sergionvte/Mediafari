@@ -18,7 +18,7 @@
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
-      "js": ["i18n.js", "settings.js", "picker.js", "related.js", "content.js", "pip.js"],
+      "js": ["i18n.js", "settings.js", "content.js", "picker.js", "related.js", "shared.js", "pip.js"],
       "css": ["content.css"],
       "run_at": "document_start"
     },

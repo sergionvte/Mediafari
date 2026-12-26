@@ -22,7 +22,7 @@ const syncCaptionLang = () => {
 };
 captions.addEventListener("change", syncCaptionLang);
 
-store.get(DEFAULT_SETTINGS).then((settings) => {
+store.get(YOUTUBE_DEFAULTS).then((settings) => {
   for (const control of document.querySelectorAll("[data-key]")) {
     const { key } = control.dataset;
     const property = control.type === "checkbox" ? "checked" : "value";

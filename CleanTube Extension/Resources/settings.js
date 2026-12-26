@@ -1,5 +1,5 @@
-// Ajustes y valores por defecto, compartidos por la página y la ventana emergente.
-const DEFAULT_SETTINGS = {
+// Ajustes y valores por defecto, compartidos por las páginas y la ventana emergente.
+const YOUTUBE_DEFAULTS = {
   chat: true,
   shorts: true,
   posts: true,
@@ -30,6 +30,32 @@ const DEFAULT_SETTINGS = {
   related: false,
   shortsAsVideo: false,
 };
+
+const SITE_DEFAULTS = {
+  youtube: YOUTUBE_DEFAULTS,
+  x: { trends: true, follow: true, ads: true, premium: true, download: true, font: "", hidden: [] },
+  instagram: { reels: true, suggested: true, ads: true, download: true, font: "", hidden: [] },
+};
+
+// Los de YouTube se guardan sueltos, como siempre; los de otro sitio, juntos en una clave con su nombre.
+async function readSettings(store, site, defaults = SITE_DEFAULTS[site]) {
+  if (site === "youtube") return store.get(defaults);
+  return { ...defaults, ...(await store.get({ [site]: {} }))[site] };
+}
+
+// `change` son los valores nuevos o una función que los calcula a partir de los actuales.
+// Los cambios van de uno en uno para que dos seguidos no se pisen.
+let lastWrite = Promise.resolve();
+function writeSettings(store, site, change) {
+  const write = lastWrite.then(async () => {
+    const values = typeof change === "function" ? change(await readSettings(store, site)) : change;
+    if (site === "youtube") return store.set(values);
+    const saved = (await store.get({ [site]: {} }))[site];
+    return store.set({ [site]: { ...saved, ...values } });
+  });
+  lastWrite = write.catch(() => {});
+  return write;
+}
 
 // La API clásica acepta pesos que la familia no tenga; la nueva (css2) devuelve un error.
 // Con `text` solo se descargan las letras indicadas.

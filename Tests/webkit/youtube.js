@@ -14,5 +14,22 @@ if (check(await until(() => visible().length === 5, 40), `con límite 5 se ven $
   check(await until(() => visible().length === 5, 5), `con dos ocultos se ven ${visible().length}`);
   check(!visible().some((card) => ids.some((id) => card.innerHTML.includes(`v=${id}`))), "se ve un vídeo oculto");
 }
+
+// Selector visual: ocultar una tarjeta y deshacerlo.
+await configure({ hidden: [] });
+await message("pick");
+const card = visible()[0];
+card.scrollIntoView({ block: "center" });
+await sleep(300);
+const { x, y, width } = card.getBoundingClientRect();
+const at = { bubbles: true, cancelable: true, composed: true, clientX: x + width / 2, clientY: y + 20 };
+card.dispatchEvent(new PointerEvent("pointermove", at));
+card.dispatchEvent(new MouseEvent("click", at));
+check(await until(() => !card.offsetHeight, 5), "el selector no oculta la tarjeta");
+check(location.pathname === "/watch", "el clic del selector abrió el vídeo");
+await configure({ hidden: [] });
+check(await until(() => card.offsetHeight, 5), "la tarjeta no vuelve");
+dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+
 await configure({ font: "Urbanist" });
 check(getComputedStyle(document.querySelector("ytd-app")).fontFamily.includes("Urbanist"), "no se aplica la fuente");

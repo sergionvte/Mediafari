@@ -1,20 +1,13 @@
 // Selector visual: se señala un elemento, se resalta todo lo que se ocultaría y un clic lo guarda.
-const CARDS =
-  "ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer, yt-lockup-view-model";
-const ROOTS =
-  "ytd-masthead, ytd-guide-renderer, ytd-mini-guide-renderer, #movie_player, ytd-watch-flexy, ytd-search, ytd-browse, ytd-app";
-// Nunca se ofrecen: dejarían la página inservible.
-const PROTECTED = "ytd-page-manager, #movie_player, ytd-masthead, ytd-app";
+// SITE indica qué son tarjetas, zonas y partes protegidas en cada sitio.
 const MAX_BOXES = 80;
 
 const quoted = (value) => `"${CSS.escape(value)}"`;
 const outerCard = (el) => {
-  let card = el.closest(CARDS);
-  while (card?.parentElement.closest(CARDS)) card = card.parentElement.closest(CARDS);
+  let card = el.closest(SITE.cards);
+  while (card?.parentElement.closest(SITE.cards)) card = card.parentElement.closest(SITE.cards);
   return card;
 };
-const videoId = (card) =>
-  card.querySelector('a[href*="/watch?v="]')?.getAttribute("href").match(/[?&]v=([\w-]{11})/)?.[1];
 
 // Texto fijo que identifica a un botón o enlace. Los que llevan cifras cambian («32 mil Me gusta»).
 function stableAttribute(el) {
@@ -50,16 +43,10 @@ function token(el, insideCard) {
 
 function selectorFor(el) {
   const card = outerCard(el);
-  // Una tarjeta entera se recuerda por su vídeo, no por su posición.
-  if (card === el) {
-    const id = videoId(card);
-    return id ? `${card.localName}:has(a[href*="v=${id}"])` : null;
-  }
-  const root = card ?? el.closest(ROOTS);
+  if (card === el) return SITE.cardSelector(card);
+  const root = card ?? el.closest(SITE.roots);
   if (!root || root === el) return null;
-  const subtype = root.getAttribute("page-subtype");
-  const scope =
-    root.id === "movie_player" ? "#movie_player" : root.localName + (subtype ? `[page-subtype=${quoted(subtype)}]` : "");
+  const scope = SITE.rootSelector(root);
 
   // La ruta más corta que solo señala a este elemento dentro de su zona. Debe empezar en algo con
   // nombre propio (id, clase del reproductor o etiqueta de YouTube): «div > div» abarcaría de más.
@@ -93,7 +80,7 @@ function levelsFrom(el) {
   const levels = [];
   let last = "";
   for (let node = el; node && node !== document.body; node = node.parentElement) {
-    if (node.matches(PROTECTED) || node.querySelector("#movie_player, ytd-page-manager")) break;
+    if (node.matches(SITE.protected) || node.querySelector(SITE.core)) break;
     const { x, y, width, height } = node.getBoundingClientRect();
     const size = [x, y, width, height].map(Math.round).join();
     if (width && height) {
