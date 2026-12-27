@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila Mediafari con tu certificado de desarrollo, la copia en Aplicaciones y la abre.
+# Compila Meri con tu certificado de desarrollo, la copia en Aplicaciones y la abre.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,21 +13,21 @@ fi
 
 xcodebuild -quiet -project CleanTube.xcodeproj -scheme CleanTube -configuration Release \
   -derivedDataPath build DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic build
-app=build/Build/Products/Release/Mediafari.app
+app=build/Build/Products/Release/Meri.app
 codesign --verify --deep --strict "$app"
 
-# Mediafari se ha llamado CleanTube y Calma: se retiran esas copias, pero solo si son de esta extensión.
-for old in /Applications/Mediafari.app /Applications/Calma.app /Applications/CleanTube.app; do
+# Meri se ha llamado CleanTube, Calma y Mediafari: se retiran esas copias, pero solo si son de esta extensión.
+for old in /Applications/Meri.app /Applications/Mediafari.app /Applications/Calma.app /Applications/CleanTube.app; do
   [[ -d $old ]] || continue
   if [[ $(plutil -extract CFBundleIdentifier raw "$old/Contents/Info.plist") == com.personal.cleantube ]]; then
     osascript -e "quit app \"$old\"" || true
     rm -rf "$old"
-  elif [[ $old == */Mediafari.app ]]; then
-    echo "Ya hay otra app llamada Mediafari en Aplicaciones: no se toca ni se instala." >&2
+  elif [[ $old == */Meri.app ]]; then
+    echo "Ya hay otra app llamada Meri en Aplicaciones: no se toca ni se instala." >&2
     exit 1
   fi
 done
-ditto "$app" /Applications/Mediafari.app
+ditto "$app" /Applications/Meri.app
 rm -rf build
-open /Applications/Mediafari.app
+open /Applications/Meri.app
 echo "Instalada. Cierra Safari con ⌘Q y vuelve a abrirlo."

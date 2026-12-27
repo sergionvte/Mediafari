@@ -1,16 +1,16 @@
 // La página está en inglés; en un Mac en español se traduce aquí.
 const spanish = navigator.language.startsWith("es") && {
-    "state-on": "La extensión Mediafari está activada. Puedes desactivarla en Safari → Ajustes → Extensiones.",
-    "state-off": "La extensión Mediafari está desactivada. Puedes activarla en Safari → Ajustes → Extensiones.",
-    "state-unknown": "Puedes activar la extensión Mediafari en Safari → Ajustes → Extensiones.",
+    "state-on": "La extensión Meri está activada. Puedes desactivarla en Safari → Ajustes → Extensiones.",
+    "state-off": "La extensión Meri está desactivada. Puedes activarla en Safari → Ajustes → Extensiones.",
+    "state-unknown": "Puedes activar la extensión Meri en Safari → Ajustes → Extensiones.",
     "open-preferences": "Salir y abrir los ajustes de Safari…",
 };
 
 function show(enabled, useSettingsInsteadOfPreferences) {
     if (useSettingsInsteadOfPreferences) {
-        document.getElementsByClassName('state-on')[0].innerText = "Mediafari’s extension is currently on. You can turn it off in the Extensions section of Safari Settings.";
-        document.getElementsByClassName('state-off')[0].innerText = "Mediafari’s extension is currently off. You can turn it on in the Extensions section of Safari Settings.";
-        document.getElementsByClassName('state-unknown')[0].innerText = "You can turn on Mediafari’s extension in the Extensions section of Safari Settings.";
+        document.getElementsByClassName('state-on')[0].innerText = "Meri’s extension is currently on. You can turn it off in the Extensions section of Safari Settings.";
+        document.getElementsByClassName('state-off')[0].innerText = "Meri’s extension is currently off. You can turn it on in the Extensions section of Safari Settings.";
+        document.getElementsByClassName('state-unknown')[0].innerText = "You can turn on Meri’s extension in the Extensions section of Safari Settings.";
         document.getElementsByClassName('open-preferences')[0].innerText = "Quit and Open Safari Settings…";
     }
 

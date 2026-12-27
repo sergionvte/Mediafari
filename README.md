@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="docs/imagenes/icono.png" width="112" alt="Mediafari icon">
+  <img src="docs/imagenes/icono.png" width="112" alt="Meri icon">
 </p>
 
-<h1 align="center">Mediafari</h1>
+<h1 align="center">Meri</h1>
 
 <p align="center">YouTube, X and Instagram, your way, in Safari.</p>
 
 <p align="center">English · <a href="README.es.md">Español</a></p>
 
 <p align="center">
-  <img src="docs/imagenes/popup.png" width="340" alt="Mediafari popup with the PiP button and the playback settings">
+  <img src="docs/imagenes/popup.png" width="340" alt="Meri popup with the PiP button and the playback settings">
 </p>
 
-Mediafari (formerly CleanTube and Calma) is a Safari extension for Mac that lets you customize YouTube, X and Instagram: it removes distractions and adds what’s missing. Everything can be turned on or off separately, and changes apply instantly. It’s available in English and Spanish, and follows Safari’s language.
+Meri (formerly CleanTube, Calma and Mediafari) is a Safari extension for Mac that lets you customize YouTube, X and Instagram: it removes distractions and adds what’s missing. Everything can be turned on or off separately, and changes apply instantly. It’s available in English and Spanish, and follows Safari’s language.
 
 ## What it does
 
@@ -40,7 +40,7 @@ Mediafari (formerly CleanTube and Calma) is a Safari extension for Mac that lets
 
 **Download** saves the video as MP4, in the best quality the site offers, to Safari’s downloads folder. Each site has its own settings, and the popup shows those of the site you’re on.
 
-The toolbar icon is a closed eye. It opens halfway, in purple, on the sites where Mediafari works.
+The toolbar icon is a closed eye. It opens halfway, in purple, on the sites where Meri works.
 
 > [!IMPORTANT]
 > Download only videos that are yours or that you have permission to save. X and Instagram may restrict downloads in their terms.
@@ -63,24 +63,24 @@ Mediafari/Tools/install.sh
 
 The script builds the extension, copies it to `/Applications` and opens it. Then:
 
-1. In **Safari → Settings → Extensions**, turn on Mediafari.
+1. In **Safari → Settings → Extensions**, turn on Meri.
 2. Allow it on `youtube.com`, `x.com` and `instagram.com`, or only on the ones you want.
 3. Quit Safari with ⌘Q and open it again.
 
 ### From a release
 
-1. Download `Mediafari-X.Y.Z.zip` and its `.sha256` from [Releases](https://github.com/sergionvte/Mediafari/releases).
-2. Check that the file arrived intact with `shasum -a 256 -c Mediafari-X.Y.Z.zip.sha256`.
-3. Unzip it, move `Mediafari.app` to Applications and open it.
+1. Download `Meri-X.Y.Z.zip` and its `.sha256` from [Releases](https://github.com/sergionvte/Mediafari/releases).
+2. Check that the file arrived intact with `shasum -a 256 -c Meri-X.Y.Z.zip.sha256`.
+3. Unzip it, move `Meri.app` to Applications and open it.
 4. In **Safari → Settings → Advanced**, turn on the features for web developers. Then, in **Settings → Developer**, turn on **Allow unsigned extensions**.
-5. Turn on Mediafari in **Settings → Extensions**.
+5. Turn on Meri in **Settings → Extensions**.
 
 > [!IMPORTANT]
 > Releases have a local signature, with no identity (*ad hoc*), and **aren’t notarized by Apple**. macOS may block them when you open them, and Safari turns unsigned extensions off again every time it quits. For daily use, install it from source.
 
 ## Privacy
 
-Mediafari doesn’t collect data and has no server of its own. Settings are stored on your Mac. It only connects to:
+Meri doesn’t collect data and has no server of its own. Settings are stored on your Mac. It only connects to:
 
 - **YouTube**, to get the original titles.
 - **X and Instagram**, to save a video when you press Download. It comes straight from their servers.
@@ -127,7 +127,7 @@ To publish a version, change `version` in `manifest.json`, add its section to [C
 
 ## Credits and license
 
-Sponsored segments come from [SponsorBlock](https://sponsor.ajay.app), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Mediafari isn’t affiliated with YouTube, Google, X or Instagram.
+Sponsored segments come from [SponsorBlock](https://sponsor.ajay.app), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Meri isn’t affiliated with YouTube, Google, X or Instagram.
 
 No license has been chosen yet. As long as there’s no `LICENSE` file, all rights are reserved.
 

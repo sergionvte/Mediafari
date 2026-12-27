@@ -2,6 +2,11 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [SemVer](https://semver.org).
 
+## [2.3.0]
+
+### Changed
+- Mediafari is now called **Meri**. Your settings are kept.
+
 ## [2.2.0]
 
 ### Changed
