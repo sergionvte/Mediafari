@@ -83,7 +83,6 @@
             { "path": "Resources/media.js", "target-membership": [ "CleanTube Extension/resources" ] },
             { "path": "Resources/download.js", "target-membership": [ "CleanTube Extension/resources" ] },
             { "path": "Resources/shared.js", "target-membership": [ "CleanTube Extension/resources" ] },
-            { "path": "Resources/background.js", "target-membership": [ "CleanTube Extension/resources" ] },
             { "path": "Resources/i18n.js", "target-membership": [ "CleanTube Extension/resources" ] },
             { "path": "Resources/_locales", "target-membership": [ "CleanTube Extension/resources" ] },
             { "path": "Resources/original.js", "target-membership": [ "CleanTube Extension/resources" ] },
@@ -141,7 +140,7 @@
           "$(inherited)",
           "@executable_path/../Frameworks",
         ],
-        "MARKETING_VERSION": "2.3.0",
+        "MARKETING_VERSION": "2.4.0",
         "OTHER_LDFLAGS": [
           "-framework",
           "SafariServices",
@@ -184,7 +183,7 @@
           "@executable_path/../../../../Frameworks",
         ],
         "MACOSX_DEPLOYMENT_TARGET": "26.0",
-        "MARKETING_VERSION": "2.3.0",
+        "MARKETING_VERSION": "2.4.0",
         "OTHER_LDFLAGS": [
           "-framework",
           "SafariServices",

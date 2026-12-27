@@ -2,6 +2,11 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [SemVer](https://semver.org).
 
+## [2.4.0]
+
+### Changed
+- The toolbar icon is now always a half-open purple eye, on every page.
+
 ## [2.3.0]
 
 ### Changed

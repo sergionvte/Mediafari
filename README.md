@@ -40,7 +40,7 @@ Meri (formerly CleanTube, Calma and Mediafari) is a Safari extension for Mac tha
 
 **Download** saves the video as MP4, in the best quality the site offers, to Safari’s downloads folder. Each site has its own settings, and the popup shows those of the site you’re on.
 
-The toolbar icon is a closed eye. It opens halfway, in purple, on the sites where Meri works.
+The toolbar icon is a half-open purple eye, the same on every page.
 
 > [!IMPORTANT]
 > Download only videos that are yours or that you have permission to save. X and Instagram may restrict downloads in their terms.
@@ -118,7 +118,6 @@ The extension’s code is in `CleanTube Extension/Resources`, in JavaScript and 
 | `related.js` | Recommended videos limit |
 | `pip.js` | PiP button |
 | `picker.js` | Picker for hiding elements |
-| `background.js` | Toolbar icon |
 | `popup.*`, `fonts.js` | Extension popup and font list |
 
 `Tools/test.sh` runs the tests; it needs Node, Xcode and an internet connection.

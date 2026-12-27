@@ -40,7 +40,7 @@ Meri (antes CleanTube, Calma y Mediafari) es una extensión de Safari para Mac q
 
 **Descargar** guarda el vídeo en MP4, con la mejor calidad que ofrece el sitio, en la carpeta de descargas de Safari. Cada sitio tiene sus ajustes, y la ventana muestra los del sitio en el que estás.
 
-El icono de la barra es un ojo cerrado. Se entreabre, en morado, en los sitios donde Meri actúa.
+El icono de la barra es un ojo morado medio abierto, igual en todas las páginas.
 
 > [!IMPORTANT]
 > Descarga solo vídeos tuyos o que tengas permiso para guardar. X e Instagram pueden limitar las descargas en sus condiciones.
@@ -118,7 +118,6 @@ El código de la extensión está en `CleanTube Extension/Resources`, en JavaScr
 | `related.js` | Límite de recomendados |
 | `pip.js` | Botón de PiP |
 | `picker.js` | Selector para ocultar elementos |
-| `background.js` | Icono de la barra |
 | `popup.*`, `fonts.js` | Ventana de la extensión y lista de fuentes |
 
 `Tools/test.sh` pasa las pruebas; necesita Node, Xcode y conexión a internet.

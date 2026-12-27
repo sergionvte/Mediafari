@@ -1,4 +1,3 @@
-// Ojo entreabierto y en color donde la extensión actúa; cerrado y gris en el resto.
-const expected = /youtube|x\.com|instagram/.test(location.host) ? "color" : "gris";
+// El ojo está entreabierto y en color en todas las webs.
 let seen;
-check(await until(async () => (seen = await icon()) === expected, 5), `el icono es ${seen} y debía ser ${expected}`);
+check(await until(async () => (seen = await icon()) === "color", 5), `el icono es ${seen} y debía ser color`);

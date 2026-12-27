@@ -41,9 +41,6 @@ page popup-x-en "popup@$blank@https://x.com/home" popup.js - en-US
 page popup-instagram "popup@$blank@https://www.instagram.com/" popup.js - es-MX
 page popup-otro-es "popup@$blank@https://example.com/" popup.js - es-MX
 page icono-youtube "$blank@https://www.youtube.com/" icon.js -
-page icono-x "$blank@https://x.com/home" icon.js -
-page icono-instagram "$blank@https://www.instagram.com/" icon.js -
-page icono-salir "$blank@https://x.com/home" icon-leave.js -
 page icono-otro "$blank@https://example.com/" icon.js -
 page popup-otro-en "popup@$blank@https://example.com/" popup.js - en-US
 wait
