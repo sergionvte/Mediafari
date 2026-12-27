@@ -40,6 +40,8 @@ Mediafari (antes CleanTube y Calma) es una extensión de Safari para Mac que te 
 
 **Descargar** guarda el vídeo en MP4, con la mejor calidad que ofrece el sitio, en la carpeta de descargas de Safari. Cada sitio tiene sus ajustes, y la ventana muestra los del sitio en el que estás.
 
+El icono de la barra es un ojo cerrado. Se entreabre, en morado, en los sitios donde Mediafari actúa.
+
 > [!IMPORTANT]
 > Descarga solo vídeos tuyos o que tengas permiso para guardar. X e Instagram pueden limitar las descargas en sus condiciones.
 
@@ -128,3 +130,7 @@ Para publicar una versión, cambia `version` en `manifest.json`, añade su secci
 Los tramos patrocinados vienen de [SponsorBlock](https://sponsor.ajay.app), con licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Mediafari no tiene relación con YouTube, Google, X ni Instagram.
 
 Todavía no se ha elegido una licencia. Mientras no haya un archivo `LICENSE`, se reservan todos los derechos.
+
+---
+
+Una de [mis herramientas](https://github.com/sergionvte/tools/blob/main/README.es.md).

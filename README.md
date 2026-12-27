@@ -40,6 +40,8 @@ Mediafari (formerly CleanTube and Calma) is a Safari extension for Mac that lets
 
 **Download** saves the video as MP4, in the best quality the site offers, to Safari’s downloads folder. Each site has its own settings, and the popup shows those of the site you’re on.
 
+The toolbar icon is a closed eye. It opens halfway, in purple, on the sites where Mediafari works.
+
 > [!IMPORTANT]
 > Download only videos that are yours or that you have permission to save. X and Instagram may restrict downloads in their terms.
 
@@ -128,3 +130,7 @@ To publish a version, change `version` in `manifest.json`, add its section to [C
 Sponsored segments come from [SponsorBlock](https://sponsor.ajay.app), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Mediafari isn’t affiliated with YouTube, Google, X or Instagram.
 
 No license has been chosen yet. As long as there’s no `LICENSE` file, all rights are reserved.
+
+---
+
+One of [my tools](https://github.com/sergionvte/tools).
